@@ -1,0 +1,5 @@
+<div class="ws-tarjeta {{#if tono}}ws-tono-{{tono}}{{/if}}">
+  <header>{{#if img}}<img src="{{img}}" alt="">{{/if}}<div><h3>{{titulo}}</h3>{{#if actor}}<p>{{actor}}</p>{{/if}}</div></header>
+  <div class="ws-texto">{{#each lineas}}<div>{{{this}}}</div>{{/each}}</div>
+  {{> "systems/warstories/templates/part-buttons.hbs"}}
+</div>

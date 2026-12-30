@@ -1,0 +1,10 @@
+node_modules/
+packs/
+dist/
+_manual/
+_manual.pdf
+_vista.html
+docs/_vistas.json
+*.zip
+__pycache__/
+.DS_Store

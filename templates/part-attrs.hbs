@@ -1,0 +1,20 @@
+<div class="ws-atributos">
+{{#each atributos}}
+  <article class="ws-caja {{#if pen}}ws-tocada{{/if}}">
+    <header><h3>{{l}}</h3>{{#if ../edicion}}<input type="number" class="ws-valor" name="system.attrs.{{k}}" value="{{v}}" min="0" max="6" aria-label="{{l}}">{{else}}<b class="ws-valor">{{v}}</b>{{/if}}</header>
+    <ul>
+    {{#each skills}}
+      <li class="{{#if cero}}ws-cero{{/if}} {{#if baja}}ws-baja{{/if}}">
+        <button type="button" class="ws-prueba" data-action="probar" data-k="{{k}}" data-tooltip="{{extra}}"><span>{{l}}</span></button>
+        {{#if ../../edicion}}<input type="number" name="system.skills.{{k}}" value="{{v}}" min="0" max="6" aria-label="{{l}}">{{else}}<i class="ws-nivel" aria-label="{{localize 'WS.Level'}} {{v}}">{{v}}</i>{{/if}}
+        <b class="ws-dados" aria-hidden="true">{{dados}}</b>
+      </li>
+    {{/each}}
+    </ul>
+    <div class="ws-estado" role="group" aria-label="{{track}}"><h4>{{track}}</h4>
+      <div>{{#each niveles}}<button type="button" data-action="estado" data-k="{{../k}}" data-n="{{n}}" class="{{#if on}}ws-on{{/if}}" aria-pressed="{{#if on}}true{{else}}false{{/if}}" {{#if no}}disabled{{/if}}><b>-{{n}}</b> {{l}}</button>{{/each}}</div>
+    </div>
+  </article>
+{{/each}}
+</div>
+{{#if pendientes}}<p class="ws-pendiente" role="status">{{localize "WS.AssignConditions" n=pendientes}}</p>{{/if}}

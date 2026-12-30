@@ -1,0 +1,10 @@
+<div class="ws-tarjeta {{#if ok}}ws-exito{{else}}ws-fallo{{/if}}">
+  <header>{{#if img}}<img src="{{img}}" alt="">{{/if}}<div><h3>{{titulo}}</h3><p>{{actor}} {{sub}}</p></div></header>
+  <div class="ws-tirada" role="img" aria-label="{{localize 'WS.Successes' n=s}}">{{#each dice}}<i class="ws-d6 {{#if ok}}ws-seis{{/if}} {{#if dud}}ws-uno{{/if}} {{#if nuevo}}ws-nuevo{{/if}}">{{v}}</i>{{/each}}</div>
+  <p class="ws-resultado"><strong>{{s}}</strong> {{#if (eq s 1)}}{{localize "WS.OneSuccess"}}{{else}}{{localize "WS.ManySuccesses"}}{{/if}}{{#if necesita}} <small>{{localize "WS.NeedN" n=necesita}}</small>{{/if}}{{#if T.opp}} <small>{{localize "WS.OpposedBy" n=T.opp.name s=T.opp.s}}</small>{{/if}}</p>
+  {{#if extra}}<p class="ws-extra"><b>+{{sobran}}</b> {{extra}}</p>{{/if}}
+  {{#if fubar}}<p class="ws-fubar-nota">{{localize "WS.GotFubar"}}</p>{{/if}}
+  {{#each notas}}<p class="ws-nota">{{this}}</p>{{/each}}
+  <details class="ws-desglose"><summary>{{localize "WS.PoolOf" n=pool}}</summary><ul>{{#each partes}}<li><span>{{l}}</span><b>{{numberFormat n sign=true}}</b></li>{{/each}}</ul></details>
+  {{> "systems/warstories/templates/part-buttons.hbs"}}
+</div>

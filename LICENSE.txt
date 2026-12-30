@@ -1,0 +1,19 @@
+War Stories para Foundry VTT
+
+Código del sistema: licencia MIT.
+Copyright (c) 2026 elfonochasis
+
+  Se concede permiso, libre de cargos, a cualquier persona que obtenga una copia de este
+  software y de los archivos de documentación asociados para utilizarlo sin restricción,
+  incluidos los derechos a usar, copiar, modificar, fusionar, publicar, distribuir,
+  sublicenciar y vender copias, siempre que este aviso se incluya en todas las copias o
+  partes sustanciales. EL SOFTWARE SE PROPORCIONA «COMO ESTÁ», SIN GARANTÍA DE NINGÚN TIPO.
+
+La licencia MIT no cubre el juego:
+  War Stories: A World War 2 RPG es de Firelock Games, con diseño principal de G. I. Garcia.
+  Este es un sistema no oficial, hecho por aficionados, y no lo respaldan su autor ni su
+  editorial. Contiene datos de juego del manual, con resúmenes propios, y hace falta el
+  manual para jugar. No incluye sus ilustraciones ni sus textos: el DJ puede importarlos en
+  su mundo desde su propio PDF.
+
+Fotografías, iconos y tipografías: ver assets/CREDITOS.md

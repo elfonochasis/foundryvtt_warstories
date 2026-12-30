@@ -1,0 +1,639 @@
+APRounds|Munición AP (AP 4)|AP rounds (AP 4)
+Accept|Aceptar|Accept
+Act.sprint|Esprintar|Sprint
+Act.moveFast|Moverse, rápida|Move, Fast
+Act.moveSlow|Moverse, lenta|Move, Slow
+Act.prone|A tierra o en pie|Go prone or stand
+Act.overwatch|En guardia|Overwatch
+Act.dirt|Echarse al suelo|Hit the dirt
+Act.cover|Cubrirse|Take cover
+Act.firstaid|Primeros auxilios|First aid
+Act.rally|Reanimar|Rally
+Act.stabilize|Estabilizar|Stabilize
+Act.order|Dar una orden|Give an order
+Act.plan|Hacer un plan|Make a plan
+Act.free|Soltarse|Break free
+Act.coup|Golpe de gracia|Coup de grace
+Act.scavenge|Rebuscar|Scavenge
+Act.rest|Descansar|Rest
+ActTip.sprint|Calistenia o Reflejos: cada éxito suma metros. Una vez por asalto, tras moverte.|Calisthenics or Nimble: each success adds meters. Once per Round, after moving.
+ActTip.moveFast|Gasta la acción rápida para mover hasta 10 m.|Spend your Fast Action to move up to 10 m.
+ActTip.moveSlow|Gasta la acción lenta para mover hasta 20 m.|Spend your Slow Action to move up to 20 m.
+ActTip.prone|Acción rápida.|Fast Action.
+ActTip.overwatch|Acción rápida. Guardas la lenta para el turno enemigo.|Fast Action. Hold your Slow Action for an enemy's turn.
+ActTip.dirt|Reacción fuera de tu turno: gasta la acción rápida o un Golpe de Suerte.|Reaction out of turn: spend your Fast Action or a Lucky Strike.
+ActTip.cover|Reacción fuera de tu turno: gasta la acción rápida o un Golpe de Suerte.|Reaction out of turn: spend your Fast Action or a Lucky Strike.
+ActTip.firstaid|Medicina. Quita daño y estados, una vez por escena.|Medical Aid. Removes damage and Conditions, once per scene.
+ActTip.rally|Mando, Persuasión o Medicina para un aliado; Agallas para ti.|Command, Persuasion or Medical Aid on an ally; Guts on yourself.
+ActTip.stabilize|Medicina sobre un herido crítico o que se desangra.|Medical Aid on a critical or bleeding casualty.
+ActTip.order|Mando, acción rápida. Cada éxito deja actuar a un aliado en tu carta.|Command, Fast Action. Each success lets one ally act on your card.
+ActTip.plan|Mando. El grupo cede sus acciones lentas y actúa junto en el siguiente asalto.|Command. The group gives up its Slow Actions and acts together next Round.
+ActTip.free|Prueba enfrentada para librarte de un agarre.|Opposed test to escape a grapple.
+ActTip.coup|Acción lenta contra un incapacitado que tengas marcado como blanco.|Slow Action against an Incapacitated target you have targeted.
+ActTip.scavenge|Dos horas de búsqueda y una tirada en la tabla por éxito.|Two hours of searching and one table roll per success.
+ActTip.rest|1 de Resistencia y un estado por hora.|1 Endurance and one Condition per hour.
+Actions|Acciones|Actions
+AddCritical|Añadir un crítico|Add a critical
+AddExperience|Añadir otra experiencia|Add another experience
+AddLanguage|Añadir idioma|Add language
+AddLucky|Anotar un Golpe de Suerte|Add a Lucky Strike
+AddModifier|Añadir modificador|Add modifier
+Adjust|Ajuste|Adjustment
+Advance|Gastar experiencia|Spend experience
+Age|Edad|Age
+Aim|Apuntar|Aim
+AimBoth|Lenta y rápida|Slow and Fast
+AimFast|Rápida|Fast
+AimSlow|Lenta|Slow
+AirborneNote|Los paracaidistas reciben Paracaidista I y necesitan al menos 3 en todos los atributos.|Airborne soldiers get Paratrooper I and need at least 3 in every Attribute.
+AllCancelled|Todo anulado|All cancelled
+Allies|aliados|allies
+Ally|aliado|ally
+AlreadyLoaded|{n} ya está listo para disparar.|{n} is already loaded.
+AlreadyRallied|Ya se ha reanimado a {n} en esta escena.|{n} has already been rallied this scene.
+AlreadyRedrawn|Ya has cambiado tu carta en este asalto.|You already redrew your card this Round.
+AlreadySprinted|Solo se esprinta una vez por asalto.|You can only sprint once per Round.
+AlreadyTreated|{n} ya ha recibido primeros auxilios en esta escena.|{n} has already received first aid this scene.
+AlreadyUsed|{n} ya está usado en esta sesión.|{n} has already been used this session.
+Always|Siempre|Always
+Ammo|Munición|Ammo
+AmmoUse|Gasta {n} de {v} (cargador de {m})|Uses {n} of {v} (magazine of {m})
+AnySkill|Cualquier habilidad|Any skill
+AnyTest|Cualquier prueba|Any test
+Appearance|Aspecto|Appearance
+Applied|Daño aplicado.|Damage applied.
+AppliesTo|Se aplica a|Applies to
+Apply|Aplicar|Apply
+ApplyDamage|Aplicar {n} de daño|Apply {n} damage
+ApplyGrapple|Agarrar|Grapple
+ApplyHealing|Curar {n}|Heal {n}
+Archetype|Arquetipo|Archetype
+Armor|Blindaje|Armor
+ArmorLoss|Blindaje {f}: -{n}|{f} armor: -{n}
+Ask|Pedir|Ask
+AskGMRedraw|Pídele al DJ que te dé otra carta desde el menú del combate.|Ask the GM to redraw your card from the combat menu.
+AskInfiltrate|Pedir Infiltración|Ask for Infiltrate
+AskPerception|Pedir Percepción|Ask for Perception
+AskTest|Pedir una prueba|Ask for a test
+AssignConditions|Reparte {n} estados más: púlsalos en el atributo que prefieras.|Assign {n} more Conditions: click them on the Attribute you prefer.
+Attack|Ataque|Attack
+AttackDice|Dados de ataque|Attack dice
+AttackWith|Atacar con {n}|Attack with {n}
+Attributes|Atributos|Attributes
+AutoHit|1 impacto automático: cada éxito anula uno|1 Auto-Hit: each success cancels one
+AutoHits|{n} impactos automáticos: cada éxito anula uno|{n} Auto-Hits: each success cancels one
+AutoHitsLabel|Impactos automáticos|Auto-Hits
+Availability|Disponibilidad|Availability
+AwardXP|Repartir experiencia|Award experience
+BCImpact|Secundarios en combate|Background characters in battle
+BCTraits|Defecto y virtud al azar|Random flaw and virtue
+BCXP|Secundarios: +{n} cada uno|Background characters: +{n} each
+Background|Trasfondo|Background
+BackgroundCharacters|Secundarios|Background characters
+Battle|Batalla|Battle
+BattlePool|Reserva de batalla|Battle pool
+BattleRoll|Tirada de batalla {n}|Battle roll {n}
+BattleSuccesses|{d} dados, {n} éxitos|{d} dice, {n} successes
+BattleWon|Sin dados, se retira: {l}.|Out of dice, falls back: {l}.
+BecomeSuppressed|Queda suprimido|Become Suppressed
+Bipod|Bípode|Bipod
+BlankGear|Objeto en blanco|Blank item
+BlankWeapon|Arma en blanco|Blank weapon
+Blast|Explosión|Blast
+BleedingLoss|Pierde 1 de Resistencia. Le quedan {n}.|Loses 1 Endurance. {n} left.
+BleedingOut|Se desangra|Bleeding out
+Blinded|Cegado|Blinded
+BlindedTest|Depende de la vista (-3)|Depends on sight (-3)
+Bonus|Dados|Bonus
+BothActions|Usa las dos acciones|Uses both Actions
+Branch|Cuerpo|Branch
+Buddy|Compañero|Buddy
+BuddyHelp|Ayuda del compañero|Buddy's help
+Buy|Comprar|Buy
+ByArchetype|Por arquetipo|By archetype
+ByArchetypeText|Rápido: eliges un papel y repartes.|Quick: pick a role and assign.
+ByLifePath|Por trayectoria|By life path
+ByLifePathText|Más largo: se cuenta tu vida antes de la guerra.|Longer: tells your life before the war.
+ByVehicle|En vehículo|By vehicle
+CalamityText|{n} falla de forma grave: el DJ decide el daño.|{n} fails badly: the GM decides the damage.
+CalledShot|Zona concreta (-5)|Called shot (-5)
+CalledTooFar|A esa distancia no se elige zona sin mira y apuntar despacio.|At that range you need a scope and Slow Aim for a called shot.
+Camouflage|Camuflado|Camouflage
+CantSelfRally|Un incapacitado no puede reanimarse a sí mismo.|An Incapacitated character can't rally themselves.
+CantSprint|Vas sobrecargado: no puedes esprintar.|You are over your Encumbrance: you can't sprint.
+Capacity|Capacidad|Capacity
+Carried|Lo llevas encima|Carried
+CarriedIn|Va dentro de|Carried in
+CasualtiesInflicted|Bajas causadas|Casualties inflicted
+Category|Tipo|Category
+Chassis|Chasis|Chassis
+ChassisLoss|Chasis: -{n}|Chassis: -{n}
+CheckEncounter|¿Hay encuentro? 1d6|Any encounter? 1d6
+ChooseGear|Elige con el DJ de 4 a 6 objetos|Choose 4 to 6 items with your GM
+ChooseHere|Elige una opción en cada lista.|Choose one option from each list.
+ChooseHundred|Eliges la primera cifra de la tabla.|Choose the first digit on the table.
+ChooseKey|Elige tu atributo clave.|Choose your Key Attribute.
+ChoosePDF|Elegir PDF|Choose PDF
+ChooseSpec|Elige una especialización.|Choose a Specialization.
+ChooseTalent|Elige un talento.|Choose a Talent.
+ChooseTrait|Elige un talento o una especialización.|Choose a Talent or a Specialization.
+ChosenAttribute|Atributo elegido|Chosen Attribute
+ClearJam|Desencasquillar|Clear jam
+Combat|Combate|Combat
+CombatFatigue|Fatiga de combate|Combat fatigue
+CommaList|Separados por comas|Separated by commas
+CommandPost|Puesto de mando|Command post
+ConditionImposed|Sufre un estado: {c}.|Suffers a Condition: {c}.
+ConditionTaken|Solo sufre un estado|Takes only a Condition
+Cost|Coste|Cost
+CoupAsk|¿Intentar rematar a {n}? Hay que fallar una tirada de Empatía a secas.|Try to finish off {n}? You must fail a bare Empathy roll.
+CoupCant|No es capaz de hacerlo. {n} sigue con vida.|Can't bring themselves to do it. {n} lives.
+CoupDone|Remata a {n}.|Finishes off {n}.
+CoupGM|Un jugador remata a {n}. ¿Lo confirmas?|A player finishes off {n}. Confirm?
+CoupTarget|Marca como blanco a alguien incapacitado.|Target someone Incapacitated.
+Cover|Cobertura|Cover
+CoverText|Se pone a cubierto.|Takes cover.
+Create|Crear|Create
+Crew|Dotación|Crew
+CrewAttack|Ataque de {n} dados a la dotación, daño {d}|{n}-dice attack on the crew, damage {d}
+CrewHint|Selecciona las fichas y pulsa Subir, o arrastra aquí a los personajes.|Select tokens and press Get in, or drag characters here.
+CrewHit|Dotación alcanzada|Crew hit
+Critical|Crítico|Critical
+Criticals|Averías|Criticals
+CrossField|Cruzar el campo de fuego: Reflejos, {n}|Cross the field of fire: Nimble, {n}
+Damage|Daño|Damage
+DamageMod|Ajuste al daño|Damage adjustment
+DamageRolled|Daño tirado|Damage rolled
+DamageTaken|Sufre {n} de daño|Takes {n} damage
+DeclaredTargets|Blancos|Targets
+Deflection|Deflexión|Deflection
+Delete|Eliminar|Delete
+DeleteAsk|¿Eliminar «{n}»?|Delete “{n}”?
+Description|Descripción|Description
+DetailOf|Detalle: {n}|Detail: {n}
+Dice|Dados|Dice
+DiceAttack|{n} dados: {s} éxitos|{n} dice: {s} successes
+DiceShort|dados|dice
+DiesIn|Muere en|Dies in
+DirtText|Se echa al suelo.|Hits the dirt.
+Diseases|Enfermedades|Diseases
+Dodge|Esquivar|Dodge
+Done|Hecho|Done
+Draw|Empuñar|Draw
+DropsItems|{n} suelta lo que lleva en las manos.|{n} drops whatever they were holding.
+DuckAndWeave|Agacharse y zigzaguear|Duck and Weave
+Dying|Se muere|Dying
+DyingText|Le quedan {n} asaltos si nadie lo estabiliza.|{n} Rounds left unless someone stabilizes them.
+EasySuppressed|2 o más de daño: suprimido sin tirada.|2 or more damage: Suppressed, no roll.
+Edit|Editar|Edit
+Effects|Efectos|Effects
+Elevated|Posición elevada|Elevated position
+Enclosed|Espacio cerrado|Enclosed space
+Encumbered|Sobrecargado|Encumbered
+EndBattle|Terminar la batalla|End the battle
+Endurance|Resistencia|Endurance
+EnduranceLost|Resistencia (faltan {n})|Endurance ({n} missing)
+Engaged|Trabado|Engaged
+Enlist|Alistarse|Enlist
+EnlistAnyway|Quedan {n} cosas por completar. ¿Seguir así?|{n} things are still pending. Continue anyway?
+EnlistReplace|Se borrarán los objetos actuales de {n}. ¿Seguir?|The current items of {n} will be deleted. Continue?
+EnlistTitle|Hoja de alistamiento|Enlistment form
+Enlisted|Alistado|Enlisted
+EnlistedText|{n} se incorpora a filas. {r}|{n} reports for duty. {r}
+Equipped|En uso|In use
+Exposed|A la vista|Exposed
+ExposedTip|Las partes a la vista no cuentan con la cobertura si el daño es crítico.|Exposed parts get no cover if the damage is Critical.
+ExtraCards|Cartas: {l}|Cards: {l}
+ExtraSplit|Tienes {n} éxitos de más: al daño, a otro blanco o a la iniciativa.|You have {n} extra successes: to damage, another target or initiative.
+Facing|Cara del blindaje|Armor facing
+FallMeters|Metros de caída|Fall, in meters
+Fast|Rápida|Fast
+FatigueWindow|Tratar antes de {w}; dura {t}.|Treat within {w}; takes {t}.
+FieldOfFire|Campo de fuego|Field of fire
+Finds|Hallazgos|Finds
+Fire|Disparo|Fire
+FireAttack|Tirar el fuego|Roll the fire
+FireOut|Fuego apagado|Fire out
+FirstAid|Primeros auxilios|First aid
+FirstCondition|Primer estado|First Condition
+FirstTarget|¿Qué tratas primero?|What do you treat first?
+FixAttrs|Puntos de atributo por repartir: {n}.|Attribute points left: {n}.
+FixKey|Solo tu atributo clave puede llegar a 5.|Only your Key Attribute can reach 5.
+FixLevels|Habilidades de nivel {n}: tienen que ser {q}.|Level {n} skills: there must be {q}.
+FixMin|Ningún atributo puede bajar de {n}.|No Attribute can be below {n}.
+FixSkillMax|Ninguna habilidad pasa de 5.|No skill goes above 5.
+FixTop|La habilidad de nivel 3 debe ser de tu arquetipo.|Your level 3 skill must come from your archetype.
+FixTraits|Rasgos por elegir: {n}.|Traits left to choose: {n}.
+Flaw|Defecto|Flaw
+Flaws|Defectos|Flaws
+FocusAttr|Atributo de Concentración intensa|Intense Focus Attribute
+FocusedStrike|Golpe preciso (rápida)|Focused Strike (Fast)
+Freed|Se suelta|Breaks free
+FubarPool|FUBAR del DJ|GM's FUBAR
+Gear|Equipo|Gear
+GearDice|Dados de equipo|Gear dice
+GetIn|Subir|Get in
+GetOut|Bajar|Get out
+GetsThrough|de daño atraviesa la protección|damage gets through
+GiveTo|Dárselo a|Give it to
+GotFubar|Un 1 tras forzar: gana un FUBAR.|A 1 after pushing: gains a FUBAR.
+GrappleTackle|Agarrar o derribar|Grapple or tackle
+GunLoaded|Cañón cargado|Gun loaded
+GunNotLoaded|El cañón no está cargado.|The Main Gun isn't loaded.
+GunReady|Cañón cargado|Gun loaded
+GutsTest|Agallas {n}|Guts {n}
+GyroStabilizer|Giroestabilizador|Gyro-stabilizer
+Handling|Manejo|Handling
+Hardy|Recio|Hardy
+HasScope|Lleva mira|Has a scope
+HatchClosed|Escotillas cerradas|Hatches closed
+Hazard|Peligro del entorno|Hazard
+HazardHurts|Sufre {n} de daño.|Takes {n} damage.
+HazardMisses|Se libra por ahora.|Unharmed for now.
+Healed|Curada|Healed
+HealedNote|{n} recupera: {h}|{n} recovers: {h}
+Healthy|{n} no necesita atención.|{n} needs no treatment.
+HeavyCover|Cobertura pesada|Heavy cover
+Help|Ayuda|Help
+HighThreat|Peligro alto|High threat
+Holds|Contiene|Holds
+HoursPerKm|{n} horas por km|{n} hours per km
+HullDownCover|Desenfilado|Hull down
+HurtGuts|Ha recibido daño a distancia: Agallas o queda suprimido.|Took ranged damage: test Guts or be Suppressed.
+Immobilized|Inmovilizado|Immobilized
+Immune|No le afecta gracias a {n}.|Unaffected thanks to {n}.
+Import|Importar|Import
+ImportArt|Ilustraciones: arquetipos, retratos, armas y vehículos|Illustrations: archetypes, portraits, weapons and vehicles
+ImportGM|Campaña y ambientación, como diario para el DJ|Campaign and setting, as a GM journal
+ImportHint|Saca de tu propio PDF las ilustraciones y las páginas. El sistema no las incluye.|Extracts illustrations and pages from your own PDF. The system doesn't include them.
+ImportManual|Importar de tu manual|Import from your corebook
+ImportNoUpload|No se pudo guardar {f}. Comprueba que tu usuario puede subir archivos.|Couldn't save {f}. Check that your user can upload files.
+ImportOpening|Abriendo el manual|Opening the corebook
+ImportPlates|Ilustraciones|Illustrations
+ImportPlayers|Reglas, como diarios para todos|Rules, as journals for everyone
+ImportText|Elige tu PDF del manual básico en inglés. Se lee en este ordenador y se guarda en tu carpeta de datos.|Choose your corebook PDF. It is read on this computer and saved to your data folder.
+ImportWrong|{f} no parece el manual básico: se esperaban {a} páginas y tiene {b}.|{f} doesn't look like the corebook: expected {a} pages, found {b}.
+Imported|Manual importado.|Corebook imported.
+InBag|En {n}|In {n}
+InSight|A la vista|In sight
+InTank|En un carro|In a tank
+Incapacitated|Incapacitado|Incapacitated
+IncapacitatedText|Fuera de la escena hasta recuperar un punto de Resistencia.|Out of the scene until they regain a point of Endurance.
+Inconsequential|Sin consecuencias|Inconsequential
+Injuries|Heridas críticas|Critical injuries
+Inspired|Inspirado|Inspired
+IsBC|secundario del grupo|background character
+IsImportant|PNJ importante: estados, críticos y carta propia|Important NPC: Conditions, criticals and own card
+IssuedGear|Dotación|Issued gear
+JamCleared|{n} vuelve a disparar|{n} fires again
+JamText|{n} se encasquilla.|{n} jams.
+Jammed|Encasquillada|Jammed
+JammedWarn|{n} está encasquillada.|{n} is jammed.
+KeyAttribute|Atributo clave|Key Attribute
+Killed|Ha caído|Killed in action
+KilledText|No hay nada que hacer.|There is nothing to be done.
+KmPerHour|{n} km por hora|{n} km per hour
+Language|Idioma|Language
+Languages|Idiomas|Languages
+Less|Menos|Less
+Level|Nivel|Level
+LevelN|Nivel {n}|Level {n}
+LightCover|Cobertura ligera|Light cover
+Load|Carga|Load
+LoadGun|Cargar el cañón|Load the gun
+LoadedOne|{n}: una bala en la recámara.|{n}: one in the chamber.
+Loading|Carga del cañón|Loading
+Location|Zona|Location
+LowThreat|Peligro bajo|Low threat
+LuckyElsewhere|Para forzar, sumar dados o repetir el daño, úsalo desde la propia tirada.|To push, add dice or re-roll damage, spend it from the roll itself.
+LuckyFull|Ya tienes {n} Golpes de Suerte.|You already hold {n} Lucky Strikes.
+LuckyGiven|Le pasa un Golpe de Suerte a {n}.|Passes a Lucky Strike to {n}.
+LuckyHits|Impactos fortuitos|Lucky hits
+LuckyHitsNo|Ninguna bala acierta.|No bullet finds its mark.
+LuckyHitsYes|{n} impactos. Elige el blanco y tira el daño.|{n} hits. Pick the target and roll damage.
+LuckyRefused|No se ha podido pasar: puede que ya tenga el máximo.|It couldn't be passed: they may already hold the maximum.
+LuckyStrike|Golpe de Suerte|Lucky Strike
+LuckyStrikes|Golpes de Suerte|Lucky Strikes
+LuckyUse.give|Pasárselo a otro|Give it to someone
+LuckyUse.plot|Cambiar un detalle menor de la trama|Change a minor plot point
+LuckyUse.react|Reaccionar: una acción rápida más|React: gain a Fast Action
+LuckyUse.suppression|Quitarte la supresión|Remove your Suppression
+Magazine|Cargador|Magazine
+Maneuver|Maniobrar|Maneuver
+ManySuccesses|éxitos|successes
+MarkHealed|Marcar curada|Mark healed
+MarkOpen|Volver a abrir|Reopen
+Maximum|Máximo|Maximum
+MedDice|Dados de Medicina|Medical Aid dice
+MedalUsed|Usa la ventaja de su medalla.|Uses the medal's perk.
+Medals|Medallas|Medals
+MedicalGear|Material médico|Medical gear
+MediumThreat|Peligro medio|Medium threat
+Melee|Cuerpo a cuerpo|Melee
+Minor|Leve|Minor
+MissingCrew|Ayudantes que faltan|Missing crew
+Mission|Misión|Mission
+MissionStarted|{n} soldados con un Golpe de Suerte cada uno. El DJ empieza con un FUBAR.|{n} soldiers with one Lucky Strike each. The GM starts with one FUBAR.
+MissionXP|Por la misión, a todos|For the mission, everyone
+Moderate|Moderado|Moderate
+Modifier|Modificador|Modifier
+Modifiers|Modificadores|Modifiers
+More|Más|More
+MoreExperience|Experiencia previa {n}|Pre-war experience {n}
+Mounted|Montada|Mounted
+MoveText|Hasta {n} m.|Up to {n} m.
+MovingTarget|Blanco en movimiento|Moving target
+Name|Nombre|Name
+Nationality|Nacionalidad|Nationality
+NationalityAndBranch|Nacionalidad y cuerpo|Nationality and branch
+NeedCommand|Hace falta tener Mando.|You need the Command skill.
+NeedCrew|Falta alguien en ese puesto. Sube a un personaje al vehículo.|Nobody is at that post. Put a character in the vehicle.
+NeedFlaw|Elige un defecto.|Choose a Flaw.
+NeedGM|Hace falta que haya un DJ conectado.|A GM must be connected.
+NeedN|de {n} necesarios|of {n} needed
+NeedName|Ponle nombre.|Give them a name.
+NeedRanged|La infantería y los paracaidistas necesitan Armas de fuego 1.|Infantry and paratroopers need Ranged Combat 1.
+NeedSkill|Necesitas al menos nivel 1 en la habilidad.|You need at least level 1 in the skill.
+NeedSlow|Ya has gastado la acción lenta.|You already spent your Slow Action.
+NeedTech|Las dotaciones de carro necesitan Técnica 1.|Tank crews need Tech 1.
+NeedVirtue|Elige una virtud.|Choose a Virtue.
+NeedXP|Cuesta {n} PX|Costs {n} XP
+NeedsStab|Sin estabilizar|Needs stabilizing
+NewBC|Nuevo secundario|New background character
+NewItem|{n} sin nombre|Unnamed {n}
+NewRecruit|Esta hoja está en blanco.|This sheet is blank.
+NewScene|Nueva escena|New scene
+NewSession|Nueva sesión|New session
+NewSessionText|Se recuperan los usos de talentos y medallas.|Talent and medal uses are restored.
+Next|Seguir|Next
+Nickname|Apodo|Nickname
+No|No|No
+NoAllies|Sin aliados cerca|No allies nearby
+NoClips|No quedan cargadores para {n}.|No magazines left for {n}.
+NoConditions|{n} no tiene estados.|{n} has no Conditions.
+NoCover|Sin cobertura|No cover
+NoCriticals|Sin averías.|No criticals.
+NoDice|La reserva se queda en 0 dados: no se puede intentar.|The pool drops to 0 dice: it can't be attempted.
+NoEncounter|{n}: no pasa nada.|{n}: nothing happens.
+NoFubar|No quedan FUBAR en el fondo.|No FUBAR left in the pool.
+NoGear|Sin equipo.|No gear.
+NoInjuries|Ninguna, de momento.|None so far.
+NoInspire|Nadie le inspira|No one inspires them
+NoKit|Sin material|No gear
+NoLucky|No te quedan Golpes de Suerte.|No Lucky Strikes left.
+NoMedals|Sin medallas.|No medals.
+NoSoldiers|Aún no hay personajes.|No characters yet.
+NoSpecs|Sin especializaciones.|No specializations.
+NoSupport|Sin soporte|No platform
+NoTalents|Sin talentos.|No talents.
+NoToken|Blanco sin ficha|Target without a token
+NoTrauma|Ninguno.|None.
+NoWeapons|Sin armas. Arrástralas desde el compendio.|No weapons. Drag them from the compendium.
+None|Ninguno|None
+NoneLeft|No queda {n}.|No {n} left.
+NotEnoughAmmo|No queda munición para ese modo en {n}.|Not enough ammo in {n} for that mode.
+NotFound|{a} no tiene «{n}».|{a} doesn't have “{n}”.
+NotMounted|Sin montar|Not mounted
+Notes|Notas|Notes
+NothingToStabilize|{n} no necesita que lo estabilicen.|{n} doesn't need stabilizing.
+NowSuppressed|Suprimido|Suppressed
+NpcDud|Un 1 tras forzar.|A 1 after pushing.
+Obscured|Tapado en parte|Obscured
+Obstruction|Obstáculos|Obstruction
+OffRoad|Campo a través|Off-road
+OnFire|En llamas|On fire
+OnFireText|El fuego lo ataca este turno. Para apagarlo, Reflejos.|The fire attacks this turn. Test Nimble to put it out.
+OnFoot|A pie|On foot
+OnPerson|Encima|On your person
+OnRoad|En carretera|On road
+OneSuccess|éxito|success
+OnlyBuddy|+2, compañero|+2, Buddy
+OnlyCondition|Solo un estado|Only a Condition
+Open|Abrir|Open
+OpenGear|Buscar equipo|Browse gear
+OpenMySheet|Abrir mi hoja|Open my sheet
+OpenTraits|Buscar rasgos|Browse traits
+OpenWeapons|Buscar armas|Browse weapons
+Oppose|Oponerse|Oppose
+OpposedBy|{n} anula {s}|{n} cancels {s}
+OrderText|{n} aliados actúan en tu carta con una acción lenta.|{n} allies act on your card with a Slow Action.
+OtherLanguages|Otros idiomas|Other languages
+OutOfRange|{d} m queda fuera del alcance de {n}.|{d} m is out of range for {n}.
+OutOfSight|Fuera de la vista|Out of sight
+Pace|Ritmo|Pace
+Page|Página {n}|Page {n}
+Parry|Parar|Parry
+ParryDodge|Parar o esquivar|Parry or dodge
+ParryWith|Parar con|Parry with
+PassiveTest|Prueba pasiva: no se puede forzar|Passive test: can't be pushed
+Pending|faltan {n}|{n} pending
+PendingConditions|Estados por repartir|Conditions to assign
+PendingText|Reparte {n} en tu hoja.|Assign {n} on your sheet.
+Permanent|Permanente|Permanent
+PlanText|En el próximo asalto, el grupo actúa en cualquiera de sus cartas y en el orden que quiera.|Next Round the group may act on any of its cards, in any order.
+PlateTip|Pulsa para quitar un punto; con Mayús, para reponerlo.|Click to remove a point; Shift-click to restore it.
+PointsLeft|Puntos de habilidad por repartir: {n}.|Skill points left: {n}.
+PoolOf|Reserva de {n}|Pool of {n}
+Post|Puesto|Post
+PreWar|Experiencia previa|Pre-war experience
+ProneTarget|Blanco a tierra|Prone target
+Protection|Protección|Protection
+Protects|Protege|Protects
+PureLuck|Pura suerte|Pure luck
+PureLuckAsk|La reserva está a 0. ¿Gastar un punto y tirar un solo dado? El DJ tiene que estar de acuerdo.|The pool is at 0. Spend a point and roll a single die? The GM must agree.
+Push|Forzar|Push
+PushFree|Forzar gratis, unos incluidos|Free Push, ones included
+PushFubar|Forzar (1 FUBAR)|Push (1 FUBAR)
+PushLucky|Forzar con los unos|Push, ones included
+PutOut|Apagar el fuego|Put out the fire
+Qualities|Calidades|Qualities
+Quantity|Cantidad|Quantity
+Rally|Reanimar|Rally
+Ram|Embestir|Ram
+Random|Al azar|Random
+RandomBC|Al azar: {n}.|Random: {n}.
+RandomEncounter|Encuentro al azar|Random encounter
+RandomFeature|Terreno al azar|Random feature
+Range|Alcance|Range
+Rank|Rango|Rank
+ReactFast|Gasta tu acción rápida.|Spends your Fast Action.
+ReactFubar|Cuesta 1 FUBAR del DJ.|Costs 1 of the GM's FUBAR.
+ReactLucky|Ya no te queda acción rápida: cuesta un Golpe de Suerte.|Your Fast Action is gone: costs a Lucky Strike.
+Reaction|Reacción|Reaction
+Reason|Motivo|Reason
+Recovery|Recuperación|Recovery
+RedrawCard|Otra carta (Reflejos rápidos)|Redraw card (Fast Reflexes)
+Reliability|Fiabilidad|Reliability
+Reload|Recargar|Reload
+Reloaded|{n}: recargada.|{n}: reloaded.
+Remove|Quitar|Remove
+RemoveExperience|Quitar esta experiencia|Remove this experience
+Repaired|Reparada|Repaired
+ReqStudies|Exige una crianza intelectual o acomodada, o experiencia académica o profesional.|Requires an Intellectual or Affluent upbringing, or Academic or Professional experience.
+RerollCritical|Repetir el crítico|Re-roll the critical
+RerollDamage|Repetir el daño|Re-roll damage
+Rerolled|Tirada repetida|Re-rolled
+Rest|Descansar|Rest
+RestBlocked|{n} sigue sin estabilizar: no puede recuperarse descansando.|{n} isn't stabilized: rest won't help yet.
+RestDone|{h} horas de descanso: +{e} de Resistencia.|{h} hours of rest: +{e} Endurance.
+RestText|Cada hora recupera 1 de Resistencia y quita un estado, empezando por el peor.|Each hour restores 1 Endurance and removes one Condition, worst first.
+Ring|Distancia a la explosión|Distance from the blast
+Role|Papel|Role
+Roll|Tirar|Roll
+RollBattle|Tirar la batalla|Roll the battle
+RollDamage|Tirar daño|Roll damage
+RollFinds|Ver qué encuentras ({n})|See what you find ({n})
+RollIt|Al azar|Roll it
+RollSmoke|Cuánto dura el humo|How long the smoke lasts
+RollsMade|{n} de 5 tiradas|{n} of 5 rolls
+Scavenge|Rebuscar|Scavenge
+ScavengeText|Dos horas. Una tirada en la tabla de hallazgos por éxito.|Two hours. One roll on the finds table per success.
+SceneReset|Se puede volver a curar y a reanimar a todos.|Everyone can be treated and rallied again.
+Seconds|Segundos de chorro|Seconds of spray
+Sections|Secciones|Sections
+SelectActor|Selecciona la ficha de tu personaje.|Select your character's token.
+SelectPatient|Marca como blanco a quien quieras atender.|Target whoever you want to treat.
+SelectVictims|Selecciona o marca como blanco las fichas afectadas.|Select or target the affected tokens.
+Self|a sí mismo|self
+SeveralTargets|Varios blancos|Several targets
+Severity|Gravedad|Severity
+SheetCharacter|War Stories: personaje|War Stories: character
+SheetItem|War Stories: objeto|War Stories: item
+SheetNPC|War Stories: PNJ|War Stories: NPC
+SheetVehicle|War Stories: vehículo|War Stories: vehicle
+Shell|Proyectil|Shell
+ShortFall|Hasta 3 m, una caída no hace daño.|A fall of up to 3 m does no damage.
+Show|Mostrar|Show
+Situation|Situación|Situation
+Size|Tamaño|Size
+Skill|Habilidad|Skill
+SkillPoints|Puntos de habilidad|Skill points
+Skills|Habilidades|Skills
+SkillsArch|Una de nivel 3, dos de nivel 2 y tres de nivel 1. La de nivel 3, de tu arquetipo: {l}.|One at level 3, two at level 2 and three at level 1. The level 3 skill must be from your archetype: {l}.
+Slow|Lenta|Slow
+Smoke|Humo|Smoke
+SmokeText|Visibilidad -3 durante {a} asaltos, -2 otros {b} y -1 otros {c}.|Visibility -3 for {a} Rounds, -2 for {b} more and -1 for {c} more.
+Soldier|Soldado|Soldier
+SpareClips|Cargadores de repuesto|Spare magazines
+Specialization|Especialización|Specialization
+Specializations|Especializaciones|Specializations
+Speed|Velocidad|Speed
+Spend|Gastar|Spend
+SpendFubarDice|2 dados más por 1 FUBAR (quedan {n})|2 extra dice for 1 FUBAR ({n} left)
+SpendLucky|Gastar un Golpe de Suerte|Spend a Lucky Strike
+SpendLuckyDice|2 dados más por un Golpe de Suerte (quedan {n})|2 extra dice for a Lucky Strike ({n} left)
+SplitHealing|Reparte {n}. Al menos 1 a {q}.|Split {n}. At least 1 to {q}.
+SpotterBonus|Observador y corrección|Spotter and correction
+SprintDistance|Corre {n} m más.|Runs {n} m farther.
+Squad|Pelotón|Squad
+StabDice|Dados para estabilizar|Dice to stabilize
+StabMod|Mod. para estabilizar|Stabilize modifier
+Stabilize|Estabilizar|Stabilize
+Stabilized|Estabilizada|Stabilized
+StabilizedNote|{n}, estabilizado tras {r} asaltos de trabajo|{n} stabilized after {r} Rounds of work
+Stalemate|Cinco tiradas sin vencedor: tablas.|Five rolls without a winner: stalemate.
+StartBattle|Empezar la batalla|Start the battle
+StartMission|Empezar misión|Start mission
+StartMissionText|Todos vuelven a 1 Golpe de Suerte y 0 FUBAR, y el DJ empieza con 1. ¿Seguir?|Everyone resets to 1 Lucky Strike and 0 FUBAR, and the GM starts with 1. Continue?
+Stopped|La protección lo para en seco.|The protection stops it cold.
+Story|Historia|Story
+Stow|Guardar|Stow
+StrayBullet|Bala perdida|Stray bullet
+StructuralCritical|Daños a una estructura|Structural damage
+StunnedWarn|{n} está aturdido.|{n} is Stunned.
+Successes|{n} éxitos|{n} successes
+SuccessesNeeded|Éxitos necesarios|Successes needed
+SuggestedSkills|Habilidades sugeridas: {l}.|Suggested skills: {l}.
+Suppressed|Suprimido|Suppressed
+SuppressedWarn|{n} está suprimido: solo le queda la acción rápida.|{n} is Suppressed: only a Fast Action left.
+Suppression|Supresión|Suppression
+TakeDamage|Sufrir {n} de daño|Take {n} damage
+TakeLucky|Guardar un Golpe de Suerte ({n} éxitos de más)|Keep a Lucky Strike ({n} extra)
+Talent|Talento|Talent
+TalentOrSpec|Un talento o una especialización|One Talent or one Specialization
+Talents|Talentos|Talents
+TargetRunning|Blanco a la carrera|Running target
+TargetSize|Tamaño del blanco|Target size
+TargetSoldier|Marca como blanco a un personaje.|Target a character.
+TargetWeapon|Marca como blanco a quien lleve el arma.|Target whoever carries the weapon.
+Terrain|Terreno|Terrain
+TestsOf|Pruebas de {n}|{n} tests
+ThreeTraits|Tres especializaciones o talentos|Three Specializations or Talents
+Tier|Nivel|Tier
+TierTwo|Nivel II|Tier II
+ToChat|Mostrar|Show
+ToDamage|Al daño|To damage
+ToInitiative|A la iniciativa|To initiative
+TooManyExtras|Solo tienes {n} éxitos de más para repartir.|You only have {n} extra successes to spend.
+TrackFull|Ese atributo no admite más estados.|That Attribute can't take more Conditions.
+Traits|Rasgos|Traits
+TraitsAndGear|Rasgos y equipo|Traits and gear
+Trauma|Traumas|Trauma
+Travel|Marcha|Travel
+TreatTime|Duración del tratamiento|Treatment time
+TreatWindow|Plazo para tratarlo|Treatment window
+TurnActions|Acciones del turno|Turn actions
+Unarmed|Desarmado|Unarmed
+Unarmored|Sin blindaje pesado|No heavy armor
+Unaware|No se lo espera|Unaware target
+Unskilled|Sin la habilidad: solo cuenta el atributo.|Untrained: only the Attribute counts.
+UnskilledStab|Sin Medicina no se puede estabilizar.|You can't stabilize without Medical Aid.
+Upbringing|Crianza|Upbringing
+Use|Usar|Use
+UseScope|Usar la mira|Use the scope
+UsedThisSession|Usada en esta sesión|Used this session
+UsesArm|Usa ese brazo|Uses that arm
+UsesLeft|Usos que quedan|Uses left
+UsesLegs|Usa las piernas|Uses the legs
+UsesMax|Usos en total|Total uses
+UsesPerSession|Usos por sesión|Uses per session
+UsesSkill|usa {n}|uses {n}
+VehicleDamage|Averías|Vehicle damage
+Virtue|Virtud|Virtue
+Virtues|Virtudes|Virtues
+Virulence|Virulencia: {n} a la prueba.|Virulence: {n} to the test.
+Visibility|Visibilidad|Visibility
+Vulnerable|Blanco vulnerable|Vulnerable target
+WarYears|Los años de la guerra|The war years
+Weapons|Armas|Weapons
+Weight|Peso|Weight
+When|Cuándo|When
+WhereDoesItLand|¿Dónde cae?|Where does it land?
+Who|Quién|Who
+WhoAreYou|Quién eres|Who you are
+WorstFirst|Se empieza por el estado más grave.|The worst Condition comes first.
+Wrecked|Destruido|Wrecked
+WreckedText|El vehículo queda destruido.|The vehicle is wrecked.
+XP|PX|XP
+XPAvailable|PX disponibles|XP available
+Yes|Sí|Yes
+suppress|suprimir|suppress
+Set.difficulty|Dificultad|Difficulty
+Set.difficultyHint|Cuánta Resistencia tienen los personajes (página 19).|How much Endurance characters have (page 19).
+Set.difficulty_brutal|Realismo brutal (+0)|Brutal Realism (+0)
+Set.difficulty_gritty|Crudo, por defecto (+1)|Default Gritty (+1)
+Set.difficulty_heroic|Heroico de Hollywood (+2)|Hollywood Heroic (+2)
+Set.initiative|Iniciativa|Initiative
+Set.initiativeHint|Dinámica: cartas nuevas cada asalto. Fija: el mismo orden todo el combate (página 79).|Dynamic: new cards each Round. Static: same order for the whole combat (page 79).
+Set.initiative_dynamic|Dinámica|Dynamic
+Set.initiative_static|Fija|Static
+Set.hideInitiative|Cartas secretas|Secret cards
+Set.hideInitiativeHint|En iniciativa dinámica, los jugadores no ven las cartas de quien aún no ha actuado.|With Dynamic Initiative, players can't see the cards of those yet to act.
+Set.groupNpcs|Una carta por grupo de PNJ|One card per NPC group
+Set.groupNpcsHint|Los PNJ iguales actúan juntos, salvo los marcados como importantes.|Identical NPCs act together, except those marked as important.
+Set.automate|Automatizar los asaltos|Automate rounds
+Set.automateHint|Acciones, hemorragias, supresión, aturdimiento y agonía se actualizan solos.|Actions, bleeding, Suppression, stuns and dying update by themselves.
+Set.easyTrack|Seguimiento rápido de PNJ|Easy Track for NPCs
+Set.easyTrackHint|Un crítico deja fuera a un PNJ corriente y 2 de daño lo suprimen sin tirada (páginas 102 y 113).|A critical takes out an ordinary NPC and 2 damage suppresses them without a roll (pages 102 and 113).
+Set.npcConditions|Estados para todos los PNJ|Conditions for every NPC
+Set.npcConditionsHint|Si no, solo los llevan los importantes y los secundarios del grupo.|Otherwise only important NPCs and background characters track them.
+Set.trackClips|Contar cargadores|Track magazines
+Set.trackClipsHint|Recargar gasta un cargador de repuesto.|Reloading uses up a spare magazine.
+Set.advancedVehicles|Reglas avanzadas de carga|Advanced loading rules
+Set.advancedVehiclesHint|Cargar el cañón de un vehículo exige una prueba de Armas pesadas (página 131).|Loading a vehicle's Main Gun needs a Heavy Weapons test (page 131).
+Set.units|Velocidad de los vehículos|Vehicle speed
+Set.unitsHint|Unidades de la velocidad.|Units for speed.
+Set.units_metric|km/h|km/h
+Set.units_imperial|mph|mph
+Set.allPacks|Ver los compendios en los dos idiomas|Show compendiums in both languages
+Set.allPacksHint|Si no, solo se ven los del idioma de Foundry.|Otherwise you only see those in Foundry's language.

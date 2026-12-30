@@ -1,0 +1,18 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import * as R from "../module/rules.mjs";
+import { WEAPONS } from "../module/content/arsenal.mjs";
+const w = k => { const x = WEAPONS.find(q => q.key === k); return { ...x, melee: x.cat === "melee" }; }, eq = assert.deepEqual;
+test("resistencia y estados", () => { eq(R.endurance(3, 4, 1), 5); eq(R.endurance(3, 3, 0), 3); eq(R.maxCond(2), 2); eq(R.maxCond(5), 3); });
+test("tabla de daño (página 101)", () => eq([0, 1, 2, 6, 7, 9, 10, 12, 13, 15].map(R.damagePoints), [0, 0, 1, 1, 2, 2, 3, 3, 4, 6]));
+test("localización", () => { eq([1, 3, 4, 5, 6, 9, 10, 14].map(R.hitLocation), ["leg", "leg", "arm", "arm", "torso", "torso", "head", "head"]); eq([2, 3, 8, 9].map(R.vehicleLocation), ["armament", "body", "locomotion", "engine"]); });
+test("alcances: el Garand, 50, 100, 200 y 400 m", () => { eq(R.ranges(w("garand")), { short: 50, medium: 100, long: 200, extreme: 400 }); eq(R.band(250, w("garand")), "extreme"); eq(R.band(25, w("m2a1")), "long"); eq(R.band(60, w("m2a1")), "out"); eq(R.ranges(w("mg42")).extreme, 1600); eq(R.rangeMod("medium", 2), 0); });
+test("modos de fuego", () => { eq(R.modes(w("kar98")), ["ss"]); eq(R.modes(w("garand")), ["ss", "rf"]); eq(R.modes(w("mg42")), ["burst", "fa"]); eq(R.modes(w("thompson")), ["ss", "rf", "burst", "fa"]); });
+test("munición por ataque", () => { eq(R.ammoUse(w("garand"), "rf", false), { use: 3, min: 3 }); eq(R.ammoUse(w("garand"), "rf", true), { use: "all", min: 4 }); eq(R.ammoUse(w("thompson"), "burst"), { use: 6, min: 6 }); eq(R.ammoUse(w("thompson"), "fa"), { use: 60, min: 30 }); });
+test("protección pesada y ligera (página 95)", () => { eq(R.saveDice(3, false, 1), 2); eq(R.saveDice(8, true, 7), null); eq(R.saveDice(8, true, 8), 8); eq(R.saveDice(8, true, 10), 6); eq(R.protection({ cover: "brick", ap: 0, partial: false }), null); eq(R.protection({ cover: "brick", ap: 0 }), 5); eq(R.protection({ cover: "wood", armor: 3, ap: 0 }), 5); });
+test("AP de cañón: baja con el alcance y a la mitad con HE", () => { eq(R.apOf(w("classI"), { band: "long" }), 8); eq(R.apOf(w("classI"), { shell: "he" }), 5); eq(R.apOf(w("classII"), { shell: "aps" }), 9); });
+test("forzar no toca los seises ni los unos", () => { eq(R.rerollable([6, 1, 3, 5]), [2, 3]); eq(R.rerollable([6, 1, 3], true), [1, 2]); });
+test("daño: el primer estado se asigna y el resto queda pendiente", () => { eq(R.applyDamage({ end: 5, conds: { str: 0, agi: 0, int: 0, emp: 0 }, attrs: { str: 3, agi: 3, int: 3, emp: 3 } }, 3, "str"), { end: 2, conds: { str: 1, agi: 0, int: 0, emp: 0 }, pending: 2, over: false }); eq(R.applyDamage({ end: 5, conds: { str: 3 }, attrs: { str: 3 } }, 1, "str").end, 0); });
+test("carga: lo de la mochila no cuenta hasta llenarla", () => { eq(R.load([{ id: "m", wt: 1, qty: 1, cap: 4 }, { id: "a", wt: 1, qty: 3, cap: 0, in: "m" }]).total, 1); eq(R.load([{ id: "m", wt: 1, qty: 1, cap: 4 }, { id: "a", wt: 1, qty: 6, cap: 0, in: "m" }]).total, 3); });
+test("supresión", () => { eq(R.suppression(3, "burst", false), { guts: -2, field: true && false, nimble: 1 }); eq(R.suppression(3, "fa", true), { guts: -2, field: true, nimble: 3 }); });
+test("coste de habilidad", () => { eq(R.skillCost(2, 3), 5); eq(R.skillCost(3, 3), 7); });

@@ -1,0 +1,15 @@
+name: Informar de un error / Bug report
+description: Algo no funciona como dice el manual o el sistema / Something doesn't work
+labels: [bug]
+body:
+  - type: textarea
+    id: que
+    attributes: { label: "Qué ha pasado / What happened", description: "Qué hacías, qué esperabas y qué pasó. Si es una regla, indica la página. / What you did, expected and got. For rules, give the page." }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: "Versiones / Versions", placeholder: "War Stories 1.0.3, Foundry 14.371" }
+    validations: { required: true }
+  - type: textarea
+    id: diagnostico
+    attributes: { label: "Diagnóstico / Diagnostics", description: "Configurar ajustes → War Stories → Soporte y otros sistemas → Copiar diagnóstico" }

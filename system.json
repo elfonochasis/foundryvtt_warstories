@@ -1,0 +1,315 @@
+{
+  "id": "warstories",
+  "title": "War Stories",
+  "type": "system",
+  "description": "Sistema para War Stories, el juego de rol de la Segunda Guerra Mundial de Firelock Games: alistamiento por arquetipo o trayectoria, pruebas con Golpes de Suerte y FUBAR, combate con cartas de iniciativa, vehículos, marcha y batallas. / System for War Stories, Firelock Games' World War 2 RPG. Spanish and English.",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "name": "elfonochasis",
+      "url": "https://github.com/elfonochasis"
+    }
+  ],
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  },
+  "esmodules": [
+    "warstories.mjs"
+  ],
+  "styles": [
+    "styles/warstories.css"
+  ],
+  "languages": [
+    {
+      "lang": "es",
+      "name": "Español",
+      "path": "lang/es.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "character": {
+        "htmlFields": [
+          "bio",
+          "notes"
+        ]
+      },
+      "npc": {
+        "htmlFields": [
+          "bio",
+          "notes"
+        ]
+      },
+      "vehicle": {
+        "htmlFields": [
+          "notes"
+        ]
+      }
+    },
+    "Item": {
+      "weapon": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "gear": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "specialization": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "talent": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "injury": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "trauma": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "medal": {
+        "htmlFields": [
+          "description"
+        ]
+      }
+    }
+  },
+  "packs": [
+    {
+      "name": "weapons-es",
+      "label": "Armas",
+      "path": "packs/weapons-es",
+      "type": "Item",
+      "system": "warstories",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "gear-es",
+      "label": "Equipo y medallas",
+      "path": "packs/gear-es",
+      "type": "Item",
+      "system": "warstories",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "traits-es",
+      "label": "Especializaciones y talentos",
+      "path": "packs/traits-es",
+      "type": "Item",
+      "system": "warstories",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "soldiers-es",
+      "label": "Soldados listos para jugar",
+      "path": "packs/soldiers-es",
+      "type": "Actor",
+      "system": "warstories",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "vehicles-es",
+      "label": "Vehículos",
+      "path": "packs/vehicles-es",
+      "type": "Actor",
+      "system": "warstories",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "npcs-es",
+      "label": "Combatientes",
+      "path": "packs/npcs-es",
+      "type": "Actor",
+      "system": "warstories",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "tables-es",
+      "label": "Tablas",
+      "path": "packs/tables-es",
+      "type": "RollTable",
+      "system": "warstories",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "rules-es",
+      "label": "Pantalla del DJ",
+      "path": "packs/rules-es",
+      "type": "JournalEntry",
+      "system": "warstories",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "weapons-en",
+      "label": "Weapons",
+      "path": "packs/weapons-en",
+      "type": "Item",
+      "system": "warstories",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "gear-en",
+      "label": "Gear and medals",
+      "path": "packs/gear-en",
+      "type": "Item",
+      "system": "warstories",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "traits-en",
+      "label": "Specializations and talents",
+      "path": "packs/traits-en",
+      "type": "Item",
+      "system": "warstories",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "soldiers-en",
+      "label": "Ready-made soldiers",
+      "path": "packs/soldiers-en",
+      "type": "Actor",
+      "system": "warstories",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "vehicles-en",
+      "label": "Vehicles",
+      "path": "packs/vehicles-en",
+      "type": "Actor",
+      "system": "warstories",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "npcs-en",
+      "label": "Combatants",
+      "path": "packs/npcs-en",
+      "type": "Actor",
+      "system": "warstories",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "tables-en",
+      "label": "Tables",
+      "path": "packs/tables-en",
+      "type": "RollTable",
+      "system": "warstories",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "rules-en",
+      "label": "GM screen",
+      "path": "packs/rules-en",
+      "type": "JournalEntry",
+      "system": "warstories",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "War Stories (español)",
+      "sorting": "m",
+      "color": "#4b5320",
+      "packs": [
+        "weapons-es",
+        "gear-es",
+        "traits-es",
+        "soldiers-es",
+        "vehicles-es",
+        "npcs-es",
+        "tables-es",
+        "rules-es"
+      ]
+    },
+    {
+      "name": "War Stories (English)",
+      "sorting": "m",
+      "color": "#4b5320",
+      "packs": [
+        "weapons-en",
+        "gear-en",
+        "traits-en",
+        "soldiers-en",
+        "vehicles-en",
+        "npcs-en",
+        "tables-en",
+        "rules-en"
+      ]
+    }
+  ],
+  "grid": {
+    "type": 1,
+    "distance": 1,
+    "units": "m"
+  },
+  "primaryTokenAttribute": "end",
+  "url": "https://github.com/elfonochasis/foundryvtt_warstories",
+  "manifest": "https://github.com/elfonochasis/foundryvtt_warstories/releases/latest/download/system.json",
+  "download": "https://github.com/elfonochasis/foundryvtt_warstories/releases/latest/download/warstories.zip",
+  "license": "LICENSE.txt",
+  "bugs": "https://github.com/elfonochasis/foundryvtt_warstories/issues",
+  "readme": "https://github.com/elfonochasis/foundryvtt_warstories#readme"
+}

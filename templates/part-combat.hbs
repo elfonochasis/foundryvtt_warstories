@@ -1,0 +1,39 @@
+<div class="ws-turno">
+  <div class="ws-acciones-turno" role="group" aria-label="{{localize 'WS.TurnActions'}}">
+    <button type="button" data-action="gasto" data-k="slow" class="{{#if s.act.slow}}ws-gastada{{/if}}" aria-pressed="{{#if s.act.slow}}true{{else}}false{{/if}}">{{localize "WS.Slow"}}</button>
+    <button type="button" data-action="gasto" data-k="fast" class="{{#if s.act.fast}}ws-gastada{{/if}}" aria-pressed="{{#if s.act.fast}}true{{else}}false{{/if}}">{{localize "WS.Fast"}}</button>
+  </div>
+  <label class="ws-campo"><span>{{localize "WS.Cover"}}</span><select name="system.cover">{{selectOptions coberturas selected=fuente.cover}}</select></label>
+  {{#if blindaje.length}}<p class="ws-dato">{{#each blindaje}}<span>{{l}} <b>{{n}}</b></span>{{/each}}</p>{{/if}}
+  {{#if muriendo}}<p class="ws-dato ws-mal"><span>{{localize "WS.DiesIn"}} <b>{{muriendo}}</b></span></p>{{/if}}
+</div>
+<div class="ws-armas">
+{{#each armas}}
+  <article class="ws-arma {{#if jammed}}ws-atascada{{/if}} {{#unless equipped}}ws-guardada{{/unless}}" data-item-id="{{id}}" draggable="true">
+    <button type="button" class="ws-disparo" data-action="atacar" aria-label="{{localize 'WS.AttackWith' n=name}}" {{#if jammed}}disabled{{/if}}><b>{{dados}}</b><small>{{localize "WS.DiceShort"}}</small></button>
+    <img src="{{img}}" alt="" class="{{#if lamina}}ws-lamina{{/if}}">
+    <div class="ws-arma-que">
+      <h4><button type="button" data-action="abrir">{{name}}</button>{{#if contable}} <span class="ws-cuenta"><button type="button" data-action="cuenta" data-k="qty" data-n="-1" aria-label="{{localize 'WS.Less'}}">−</button><b>{{qty}}</b><button type="button" data-action="cuenta" data-k="qty" data-n="1" aria-label="{{localize 'WS.More'}}">+</button></span>{{/if}}</h4>
+      <p class="ws-cifras"><span>{{localize "WS.Damage"}} <b>{{dmg}}</b></span><span data-tooltip="{{alcances}}">{{localize "WS.Range"}} <b>{{alcance}}</b></span>{{#if blast}}<span>{{localize "WS.Blast"}} <b>{{blast}} m</b></span>{{/if}}{{#if rof}}<span>ROF <b>{{rof}}</b></span>{{/if}}</p>
+      <p class="ws-calidades">{{#each q}}<span data-tooltip="{{d}}">{{l}}</span>{{/each}}{{#if platform}}<button type="button" class="ws-calidad-boton" data-action="alterna" data-k="braced" aria-pressed="{{#if braced}}true{{else}}false{{/if}}">{{#if braced}}{{localize "WS.Mounted"}}{{else}}{{localize "WS.NotMounted"}}{{/if}}</button>{{/if}}</p>
+    </div>
+    <div class="ws-municion-caja">
+    {{#if jammed}}<button type="button" class="ws-boton ws-mal" data-action="desatascar">{{localize "WS.ClearJam"}}</button>
+    {{else if ammo}}
+      {{#if ammo.balas}}<div class="ws-balas ws-{{ammo.clase}}" role="group" aria-label="{{localize 'WS.Ammo'}} {{ammo.value}} / {{ammo.max}}">{{#each ammo.balas}}<button type="button" data-action="bala" data-n="{{n}}" class="{{#if on}}ws-on{{/if}}" tabindex="-1" aria-hidden="true"></button>{{/each}}</div>
+      {{else}}<div class="ws-cinta" style="--pct:{{ammo.pct}}%"></div>{{/if}}
+      <div class="ws-carga"><b>{{ammo.value}}</b><span>/ {{ammo.max}}</span><button type="button" class="ws-boton" data-action="recargar">{{localize "WS.Reload"}}</button>{{#if @root.pj}}<span class="ws-cuenta" data-tooltip="{{localize 'WS.SpareClips'}}"><button type="button" data-action="cuenta" data-k="ammo.spare" data-n="-1" aria-label="{{localize 'WS.Less'}}">−</button><b>{{spare}}</b><button type="button" data-action="cuenta" data-k="ammo.spare" data-n="1" aria-label="{{localize 'WS.More'}}">+</button></span>{{/if}}</div>
+    {{/if}}
+    </div>
+    {{#if @root.edicion}}<div class="ws-gestion"><button type="button" data-action="alterna" data-k="equipped">{{#if equipped}}{{localize "WS.Stow"}}{{else}}{{localize "WS.Draw"}}{{/if}}</button><button type="button" data-action="borrar">{{localize "WS.Delete"}}</button></div>{{/if}}
+  </article>
+{{else}}<p class="ws-vacio">{{localize "WS.NoWeapons"}}</p>
+{{/each}}
+{{#if editable}}<p class="ws-anadir"><button type="button" class="ws-boton" data-action="compendio" data-pack="weapons">{{localize "WS.OpenWeapons"}}</button><button type="button" class="ws-boton" data-action="nuevo" data-type="weapon">{{localize "WS.BlankWeapon"}}</button></p>{{/if}}
+</div>
+<div class="ws-ordenes" role="group" aria-label="{{localize 'WS.Actions'}}">
+{{#each acciones}}<button type="button" data-action="accion" data-k="{{k}}" data-tooltip="{{tip}}"><i class="ws-ico" style="mask-image:url('{{i}}');-webkit-mask-image:url('{{i}}')"></i><span>{{l}}</span></button>{{/each}}
+</div>
+<details class="ws-efectos" {{#if activos.length}}open{{/if}}><summary>{{localize "WS.Effects"}}{{#if activos.length}} ({{activos.length}}){{/if}}</summary>
+  <div>{{#each efectos}}<button type="button" data-action="efecto" data-k="{{k}}" class="{{#if on}}ws-on{{/if}}" aria-pressed="{{#if on}}true{{else}}false{{/if}}" data-tooltip="{{d}}"><i class="ws-ico" style="mask-image:url('{{i}}');-webkit-mask-image:url('{{i}}')"></i>{{l}}</button>{{/each}}</div>
+</details>

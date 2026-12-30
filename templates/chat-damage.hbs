@@ -1,0 +1,8 @@
+<div class="ws-tarjeta ws-dano {{#if D.applied}}ws-aplicado{{/if}}">
+  <header>{{#if img}}<img src="{{img}}" alt="">{{/if}}<div><h3>{{name}}</h3><p>{{D.by}}</p></div></header>
+  <p class="ws-golpe"><i class="ws-d10">{{D.die}}</i>{{#if adj}}<span>{{adj}} = <b>{{D.total}}</b></span>{{/if}}<strong>{{D.pts}}</strong><span>{{nivel}}{{#if loc}}<br>{{loc}}{{/if}}</span></p>
+  {{#if D.stopped}}<p class="ws-parado">{{localize "WS.Stopped"}}</p>{{else if save}}<div class="ws-tirada ws-salvacion"><span>{{localize "WS.Protection"}}</span>{{#each save}}<i class="ws-d6 {{#if ok}}ws-seis{{/if}}">{{v}}</i>{{/each}}</div><p class="ws-resultado"><strong>{{D.left}}</strong> {{localize "WS.GetsThrough"}}</p>{{/if}}
+  {{#if crit}}<div class="ws-crit"><h4>{{crit.n}}. {{crit.name}}</h4><p>{{crit.text}}</p>{{#if crit.rec}}<p class="ws-nota">{{localize "WS.Recovery"}}: {{crit.rec}}</p>{{/if}}</div>{{/if}}
+  {{#each D.notes}}<p class="ws-nota">{{this}}</p>{{/each}}{{#if D.applied}}<p class="ws-nota">{{localize "WS.Applied"}}</p>{{/if}}
+  {{> "systems/warstories/templates/part-buttons.hbs"}}
+</div>

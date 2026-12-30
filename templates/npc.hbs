@@ -1,0 +1,19 @@
+<div class="ws-pagina">
+  <header style="--letras:{{cab.letras}}" class="ws-cabeza {{#if cab.corte}}ws-corte{{/if}} {{#if cab.propia}}ws-propia{{/if}}">
+    <img class="ws-foto" src="{{cab.img}}" alt="" data-action="imagen">
+    <div class="ws-quien">
+      <input class="ws-nombre" type="text" name="name" value="{{actor.name}}" aria-label="{{localize 'WS.Name'}}">
+      {{#if edicion}}<div class="ws-fila"><label class="ws-campo"><span>{{localize "WS.Rank"}}</span><input type="text" name="system.rank" value="{{fuente.rank}}"></label><label class="ws-campo"><span>{{localize "WS.Role"}}</span><input type="text" name="system.role" value="{{fuente.role}}"></label><label class="ws-campo"><span>{{localize "WS.Nationality"}}</span><select name="system.nation">{{selectOptions naciones selected=fuente.nation}}</select></label></div>
+      <div class="ws-fila ws-suelta"><label class="ws-check"><input type="checkbox" name="system.bc" {{checked fuente.bc}}><span>{{localize "WS.IsBC"}}</span></label><label class="ws-check"><input type="checkbox" name="system.important" {{checked fuente.important}}><span>{{localize "WS.IsImportant"}}</span></label></div>
+      {{else}}<p class="ws-ficha-linea">{{#if s.rank}}<b>{{s.rank}}</b> {{/if}}{{s.role}}</p><p class="ws-ficha-linea">{{nacion}}{{#if s.bc}}, {{localize "WS.IsBC"}}{{/if}}</p>{{#if s.bc}}{{#if flawsTxt}}<p class="ws-ficha-linea">{{flawsTxt}}, {{virtuesTxt}}</p>{{/if}}{{/if}}{{/if}}
+    </div>
+    <div class="ws-vida {{#if bajo}}ws-bajo{{/if}}"><h2>{{localize "WS.Endurance"}}</h2><strong>{{s.end.value}}</strong><div class="ws-estrellas" role="group">{{#each resistencia}}<button type="button" data-action="resistencia" data-n="{{n}}" class="{{#if on}}ws-on{{/if}}" aria-label="{{n}}"></button>{{/each}}</div>{{#if edicion}}<label class="ws-campo ws-ajuste"><span>{{localize "WS.Maximum"}}</span><input type="number" name="system.end.max" value="{{fuente.end.max}}" min="1"></label>{{/if}}</div>
+  </header>
+  <nav class="ws-indice"><span class="ws-hueco"></span>{{#if editable}}{{#if s.bc}}<button type="button" class="ws-px-boton" data-action="avanzar">{{s.xp.value}} {{localize "WS.XP"}}</button>{{/if}}<button type="button" data-action="editar" aria-pressed="{{#if edicion}}true{{else}}false{{/if}}">{{#if edicion}}{{localize "WS.Done"}}{{else}}{{localize "WS.Edit"}}{{/if}}</button>{{/if}}</nav>
+  {{#if activos.length}}<p class="ws-activos" role="status">{{#each activos}}<button type="button" data-action="efecto" data-k="{{k}}" data-tooltip="{{d}}"><i class="ws-ico" style="mask-image:url('{{i}}');-webkit-mask-image:url('{{i}}')"></i>{{l}}</button>{{/each}}</p>{{/if}}
+  <section>{{> "systems/warstories/templates/part-attrs.hbs"}}</section>
+  <section><h2 class="ws-titulo">{{localize "WS.Combat"}}</h2>{{> "systems/warstories/templates/part-combat.hbs"}}</section>
+  <section><h2 class="ws-titulo">{{localize "WS.TraitsAndGear"}}</h2>{{> "systems/warstories/templates/part-kit.hbs"}}</section>
+  {{#if heridas.length}}<section class="ws-secuelas"><h3>{{localize "WS.Injuries"}}</h3>{{#each heridas}}<details class="ws-item {{#if s.healed}}ws-curada{{/if}}" data-item-id="{{id}}"><summary><b>{{name}}</b><small>{{s.recovery}}</small></summary><p>{{resumen}}</p><p class="ws-gestion"><button type="button" data-action="alterna" data-k="healed">{{localize "WS.MarkHealed"}}</button><button type="button" data-action="borrar">{{localize "WS.Delete"}}</button></p></details>{{/each}}</section>{{/if}}
+  <section><h2 class="ws-titulo">{{localize "WS.Notes"}}</h2><div class="ws-papel ws-notas"><prose-mirror name="system.notes" value="{{fuente.notes}}" data-document-uuid="{{actor.uuid}}" toggled>{{{notesHTML}}}</prose-mirror></div></section>
+</div>
