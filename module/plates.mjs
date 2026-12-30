@@ -8,7 +8,9 @@ export const deFabrica = img => !img || img.startsWith(`${RUTA}/`) || img.starts
 const FOTOS = new Set(["rifleman", "scout", "medic", "specialist", "leader", "engineer", "partisan", "correspondent", "general", "tanker"]), IGUAL = { faust30: "faust60", m1919cal30: "m1919", enfield4: "leeMk3" };
 const mia = a => a.img.startsWith(`${CARPETA}/`), plate = a => a.flags?.[ID]?.plate ?? "";
 /** Cabecera de una hoja: retrato propio, figura del manual o fotografía de época. */
-export const cabecera = a => ({ ...imagenDe(a), letras: ancho(a.name) });
+export const cabecera = a => { const c = imagenDe(a); return { ...c, foco: FOCO[c.img.match(/fotos\/(\w+)\.webp$/)?.[1]] ?? 50, letras: ancho(a.name) }; };
+/** Dónde mira cada fotografía, en % del ancho, para no perder al protagonista en ventanas estrechas. */
+const FOCO = { battery: 15, correspondent: 30, leader: 0, medic: 80, partisan: 55, rifleman: 36, scout: 25, specialist: 95, tanker: 45 };
 /** Ancho del nombre en la letra de estarcido, en cuadratines: con él la hoja elige el cuerpo que cabe. */
 const LETRAS = [[25, "'"], [30, " ."], [35, "-"], [40, "I"], [55, "J"], [60, "FLPSVYZ0123456789"], [65, "CT"], [70, "ABEGRUX"], [75, "DHKNOQ"], [90, "MW"]];
 export const ancho = n => Math.max(4, Math.round([...n.toUpperCase()].reduce((s, c) => s + (LETRAS.find(([, l]) => l.includes(c))?.[0] ?? 78), 0)) / 100);

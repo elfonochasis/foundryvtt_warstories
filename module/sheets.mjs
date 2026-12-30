@@ -68,7 +68,7 @@ class Base extends HandlebarsApplicationMixin(ActorSheetV2) {
     const cosa = i => ({ id: i.id, name: i.name, img: i.img, resumen: i.resumen, s: i.system }), equipo = items("gear"), bolsas = new Map(equipo.filter(i => i.system.cap).map(i => [i.id, i.name]));
     return Object.assign(ctx, {
       actor: a, s, fuente: a._source.system, edicion, editable: this.isEditable, gm: game.user.isGM, cab: cabecera(a), pj: a.type === "character",
-      nacion: tx(C.NATIONS[s.nation] ?? [s.nation, s.nation]), naciones: nombres(C.NATIONS), rangos: C.RANKS[s.nation] ?? C.RANKS.us, resistencia: Array.from({ length: Math.max(s.end.max, 1) }, (_, i) => ({ n: i + 1, on: i < s.end.value })), bajo: s.end.value <= 1,
+      nacion: tx(C.NATIONS[s.nation] ?? [s.nation, s.nation]), naciones: nombres(C.NATIONS), rangos: C.RANKS[s.nation] ?? C.RANKS.us, resistencia: Array.from({ length: Math.max(s.end.max, 1) }, (_, i) => ({ n: i + 1, on: i < s.end.value })), bajo: s.end.value <= 1, desgaste: Math.min(3, Math.ceil((1 - s.end.value / Math.max(1, s.end.max)) * 3.4)),
       cigarros: Array.from({ length: s.luckyMax }, (_, i) => ({ n: i + 1, on: i < s.lucky })), fubar: [1, 2].map(n => ({ n, on: s.fubar >= n })),
       atributos: Object.entries(C.ATTRS).map(([k, x]) => ({ k, l: tx(x.l), a: tx(x.a), v: s.attrs[k], track: tx(x.track), pen: s.conds[k], niveles: x.lv.map((l, i) => ({ n: i + 1, l: tx(l), on: s.conds[k] > i, no: i + 1 > R.maxCond(s.attrs[k]) })), skills: C.skillsDe(k).map(([q, sk]) => ({ k: q, l: tx(sk.l), v: s.skills[q], dados: s.dice[q], extra: tx(sk.x), cero: !s.skills[q], baja: s.conds[k] > 0 })) })),
       pendientes: s.pending.n, muriendo: game.user.isGM ? s.dying : 0,

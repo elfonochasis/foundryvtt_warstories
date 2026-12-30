@@ -1,6 +1,6 @@
 <div class="ws-pagina">
   <header style="--letras:{{cab.letras}}" class="ws-cabeza {{#if cab.corte}}ws-corte{{/if}} {{#if cab.propia}}ws-propia{{/if}}">
-    <img class="ws-foto" src="{{cab.img}}" alt="" data-action="imagen">
+    <img class="ws-foto" style="--foco: {{cab.foco}}%" src="{{cab.img}}" alt="" data-action="imagen">
     <div class="ws-quien">
       <input class="ws-nombre" type="text" name="name" value="{{actor.name}}" placeholder="{{localize 'WS.Name'}}" aria-label="{{localize 'WS.Name'}}">
       {{#if edicion}}
@@ -14,7 +14,7 @@
       {{/if}}
     </div>
     <div class="ws-vida {{#if bajo}}ws-bajo{{/if}}">
-      <h2>{{localize "WS.Endurance"}}</h2><strong>{{s.end.value}}</strong>
+      <h2>{{localize "WS.Endurance"}}</h2><div class="ws-emblema ws-desgaste-{{desgaste}}"><strong>{{s.end.value}}</strong></div>
       <div class="ws-estrellas" role="group" aria-label="{{localize 'WS.Endurance'}}">{{#each resistencia}}<button type="button" data-action="resistencia" data-n="{{n}}" class="{{#if on}}ws-on{{/if}}" aria-label="{{n}}"></button>{{/each}}</div>
       {{#if edicion}}<label class="ws-campo ws-ajuste"><span>{{localize "WS.Adjust"}}</span><input type="number" name="system.end.adj" value="{{fuente.end.adj}}"></label>{{/if}}
     </div>

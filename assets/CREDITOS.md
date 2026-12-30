@@ -25,13 +25,17 @@ Biblioteca del Congreso de EE. UU., colecciones de la Farm Security Administrati
 
 [Poly Haven](https://polyhaven.com), CC0: *Green Metal Rust* (`chapa`) y *Rough Linen* (`papel`), teñidas y reducidas.
 
+## Piezas
+
+La estrella, el disco y los cigarrillos (`piezas/`) son propios, hechos con `tools/pintura.py`.
+
 ## Iconos
 
 [game-icons.net](https://game-icons.net), de Lorc, Delapouite, Skoll y otros autores, con licencia [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Recoloreados y puestos sobre una placa con `tools/iconos.mjs`. Las chapas de identificación son propias.
 
 ## Tipografías
 
-League Gothic, Stardos Stencil y Zilla Slab, con licencia SIL OFL 1.1. Los textos están en `fonts/`.
+League Gothic, Zilla Slab y WS Estarcido, con licencia SIL OFL 1.1. WS Estarcido es Stardos Stencil, de Vernon Adams, con el 4 retocado y otro nombre, como pide su licencia. Los textos están en `fonts/`.
 
 ## Otros
 
