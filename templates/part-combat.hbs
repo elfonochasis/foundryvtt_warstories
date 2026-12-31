@@ -34,6 +34,6 @@
 <div class="ws-ordenes" role="group" aria-label="{{localize 'WS.Actions'}}">
 {{#each acciones}}<button type="button" data-action="accion" data-k="{{k}}" data-tooltip="{{tip}}"><i class="ws-ico" style="mask-image:url('{{i}}');-webkit-mask-image:url('{{i}}')"></i><span>{{l}}</span></button>{{/each}}
 </div>
-<details class="ws-efectos" {{#if activos.length}}open{{/if}}><summary>{{localize "WS.Effects"}}{{#if activos.length}} ({{activos.length}}){{/if}}</summary>
+<details data-sync="efectos" class="ws-efectos" {{#if activos.length}}open{{/if}}><summary>{{localize "WS.Effects"}}{{#if activos.length}} ({{activos.length}}){{/if}}</summary>
   <div>{{#each efectos}}<button type="button" data-action="efecto" data-k="{{k}}" class="{{#if on}}ws-on{{/if}}" aria-pressed="{{#if on}}true{{else}}false{{/if}}" data-tooltip="{{d}}"><i class="ws-ico" style="mask-image:url('{{i}}');-webkit-mask-image:url('{{i}}')"></i>{{l}}</button>{{/each}}</div>
 </details>
