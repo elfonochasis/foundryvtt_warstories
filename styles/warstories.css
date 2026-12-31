@@ -190,3 +190,8 @@
   .ws-pnj .ws-atributos { grid-template-columns: 1fr 1fr; gap: 16px; } .ws-rasgos-hoja { grid-template: "e" "t" "q" / 1fr; } .ws-equipo > .ws-cosas { grid-template-columns: 1fr; } .ws-arma, .ws-pj .ws-arma, .ws-pnj .ws-arma { grid-template-columns: 70px minmax(0, 1fr); } .ws-arma > img { display: none; } .ws-municion-caja { grid-column: 2; justify-items: start; } .ws-balas { justify-content: flex-start; } .ws-casco { grid-template-columns: 1fr; } .ws-soldado { grid-template-columns: 58px 1fr 84px; } .ws-soldado-c, .ws-soldado-s { grid-column: 2 / -1; } .ws-retratos, .ws-porattr { grid-template-columns: 1fr 1fr; } .ws-tripulante { grid-template-columns: 40px 1fr auto; } .ws-tripulante select { grid-column: 2; grid-row: 2; }
 }
 @media (prefers-reduced-motion: reduce) { .warstories *, .ws-tarjeta * { transition: none !important; } }
+
+/* Texto largo de un <prose-mirror toggled> cerrado: que crezca con la hoja en vez de quedarse en un recuadro con su propio scroll. */
+prose-mirror.inactive { height: auto; overflow: visible; }
+prose-mirror.inactive > .editor-content { position: relative; height: auto; overflow: visible; inset: auto; }
+prose-mirror.active { min-height: 260px; }

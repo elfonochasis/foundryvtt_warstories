@@ -42,6 +42,8 @@ export function opcionesDeModo() {
 
 /** Aplica el modo a los datos de un mensaje antes de crearlo. */
 export function aplicarModo(datosMensaje, modo) {
+  // El modo pisa los destinatarios: un susurro que ya sabe para quién es se queda como está.
+  if (!modo && datosMensaje.whisper?.length) return datosMensaje;
   const clave = nativo(modo ?? modoActual());
   if (modosNuevos()) ChatMessage.applyMode(datosMensaje, clave);
   else ChatMessage.applyRollMode(datosMensaje, clave);
