@@ -28,6 +28,6 @@
 - La acción principal de cada fila es la única pieza clara: los dados del arma.
 - El amarillo marca lo que se tiene o se puede usar ahora. El rojo, lo que va mal.
 - Sin insignias nazis como adorno, sin emojis y sin arte generado con IA.
-- El cuerpo del nombre se calcula con el ancho real de sus letras (`plates.mjs`), para que quepa cualquiera.
+- El cuerpo del nombre se calcula con el ancho real de sus letras (`plates.mjs`), para que quepa cualquiera. Nunca baja de 32 px: si no cabe, pasa a otra línea.
 - `tools/revisar.py` busca textos cortados, solapes y campos cortos en cada ventana a varios anchos. Tiene que dar 0 avisos en los dos idiomas.
 - Los estados llevan texto además de color. Con movimiento reducido no hay animaciones.

@@ -35,15 +35,20 @@ export class WSCombat extends Combat {
     if (notas.length) ui.notifications.info(t("ExtraCards", { l: notas.join("; ") })); return this;
   }
   async startCombat() { if (game.user.isGM) await this.rollAll(); return super.startCombat(); }
-  async nextRound() { if (this.started && (dinamica() || this.combatants.some(c => c.getFlag(ID, "extra")))) await delegar("redraw", { id: this.id }); return super.nextRound(); }
   /** Reflejos rápidos: otra carta, y hay que quedarse la segunda (página 75). */
   async otraCarta(c) { if (c.getFlag(ID, "redrawn")) return ui.notifications.info(t("AlreadyRedrawn")); await this.reparte([c]); return c.setFlag(ID, "redrawn", true); }
   async _onStartRound(ctx) {
-    await super._onStartRound?.(ctx); if (!lee("automate")) return;
+    await super._onStartRound?.(ctx);
+    // Las cartas se reparten ya en el asalto nuevo. Antes de él, Foundry contaría como jugados los turnos que cambian de sitio.
+    if (this.round > 1 && !ctx?.skipped && (dinamica() || this.combatants.some(c => c.getFlag(ID, "extra")))) { await reordena(this); this._reparto = true; }
+    if (!lee("automate")) return;
     const vistos = new Set();
     for (const c of this.combatants) { const a = c.actor; if (!a || c.defeated || !soldado(a) || vistos.has(a.uuid)) continue; vistos.add(a.uuid); await asalto(a); }
   }
-  async _onStartTurn(c, ctx) { await super._onStartTurn?.(c, ctx); if (lee("automate") && c?.actor && soldado(c.actor)) await empieza(c.actor); }
+  async _onStartTurn(c, ctx) {
+    if (this._reparto) { if (ctx?.skipped) return; this._reparto = false; c = this.combatant; } // Empieza quien ha sacado la carta más baja, no quien iba primero.
+    await super._onStartTurn?.(c, ctx); if (lee("automate") && c?.actor && soldado(c.actor)) await empieza(c.actor);
+  }
   async _onEndTurn(c, ctx) { await super._onEndTurn?.(c, ctx); if (lee("automate") && c?.actor && soldado(c.actor)) await acaba(c.actor); }
 }
 export async function asalto(a) {
@@ -65,16 +70,18 @@ export async function acaba(a) {
 }
 const combate = id => game.combats.get(id);
 GM.cards = ({ id, ids }) => { const c = combate(id); return c?.reparte([].concat(ids).map(i => c.combatants.get(i)).filter(Boolean)).then(() => true); };
-GM.redraw = async ({ id }) => {
-  const c = combate(id); if (!c) return null; if (dinamica()) { await c.setFlag(ID, "deck", []); await c.reparte(c.combatants.filter(x => !x.defeated)); return true; }
+async function reordena(c) {
+  if (dinamica()) { await c.setFlag(ID, "deck", []); await c.reparte(c.combatants.filter(x => !x.defeated)); }
   // En iniciativa fija, un éxito de más adelanta dos puestos.
-  for (const x of c.combatants.filter(q => q.getFlag(ID, "extra"))) { const l = [...c.combatants].sort(orden), i = l.indexOf(x), j = Math.max(0, i - 2 * x.getFlag(ID, "extra")); await x.update({ initiative: j === i ? x.initiative : (l[j].initiative ?? 1) - 0.01, [`flags.${ID}.extra`]: 0 }); }
-  return true;
-};
+  else for (const x of c.combatants.filter(q => q.getFlag(ID, "extra"))) { const l = [...c.combatants].sort(orden), i = l.indexOf(x), j = Math.max(0, i - 2 * x.getFlag(ID, "extra")); await x.update({ initiative: j === i ? x.initiative : (l[j].initiative ?? 1) - 0.01, [`flags.${ID}.extra`]: 0 }, { turnEvents: false }); }
+  const i = Math.max(0, c.turns.findIndex(x => !x.isDefeated)); if (c.turn !== i) await c.update({ turn: i }, { turnEvents: false });
+}
 /** Iniciativa secreta: los jugadores no ven las cartas ajenas ni el orden de quien no ha actuado. */
 export function ocultaOrden(app, el) {
   const c = app.viewed ?? game.combat; el = el instanceof HTMLElement ? el : el?.[0]; if (!c || !el) return;
   const secreto = dinamica() && lee("hideInitiative") && !game.user.isGM && c.started, filas = [...el.querySelectorAll("[data-combatant-id]")];
-  for (const f of filas) { const x = c.combatants.get(f.dataset.combatantId), n = f.querySelector(".token-initiative .initiative, .token-initiative span"); f.classList.add("ws-carta-fila"); if (!x || !n) continue; const falta = secreto && c.turns.indexOf(x) > c.turn && !x.isOwner; n.textContent = x.initiative === null ? "" : falta ? "?" : Math.max(1, Math.round(x.initiative)); if (falta) f.classList.add("ws-tapada"); }
+  for (const f of filas) { const x = c.combatants.get(f.dataset.combatantId), caja = f.querySelector(".token-initiative"); let n = caja?.querySelector(".initiative, span, input"); f.classList.add("ws-carta-fila"); if (!x || !n) continue; const falta = secreto && c.turns.indexOf(x) > c.turn && !x.isOwner;
+    if (n.matches("input")) { if (game.user.isGM) { if (x.initiative !== null) n.value = Math.max(1, Math.round(x.initiative)); continue; } const s = document.createElement("span"); s.className = "initiative"; n.replaceWith(s); n = s; } // Desde la 14.371 es un campo.
+    n.textContent = x.initiative === null ? "" : falta ? "?" : Math.max(1, Math.round(x.initiative)); if (falta) f.classList.add("ws-tapada"); }
   if (secreto) { const p = filas[0]?.parentElement; filas.filter(f => f.classList.contains("ws-tapada")).sort((a, b) => a.dataset.combatantId.localeCompare(b.dataset.combatantId)).forEach(f => p.append(f)); }
 }

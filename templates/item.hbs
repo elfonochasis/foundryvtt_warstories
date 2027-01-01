@@ -1,5 +1,5 @@
 <div class="ws-pagina">
-  <header class="ws-obj-cabeza"><img src="{{img}}" alt="" data-action="imagen" class="{{#if lamina}}ws-lamina{{/if}}"><div><input class="ws-nombre" type="text" name="name" value="{{item.name}}" aria-label="{{localize 'WS.Name'}}"><p class="ws-ficha-linea">{{tipo}}{{#if usa}}, {{localize "WS.UsesSkill" n=usa}}{{/if}}</p></div></header>
+  <header class="ws-obj-cabeza"><img src="{{img}}" alt="" data-action="imagen" class="{{#if lamina}}ws-lamina{{/if}}"><div><textarea class="ws-nombre" name="name" rows="1" spellcheck="false" aria-label="{{localize 'WS.Name'}}">{{item.name}}</textarea><p class="ws-ficha-linea">{{tipo}}{{#if usa}}, {{localize "WS.UsesSkill" n=usa}}{{/if}}</p></div></header>
   {{#if es.weapon}}
   <section class="ws-chapa">
     <div class="ws-fila"><label class="ws-campo"><span>{{localize "WS.Category"}}</span><select name="system.cat">{{selectOptions cats selected=fuente.cat}}</select></label><label class="ws-campo"><span>{{localize "WS.Nationality"}}</span><select name="system.nat">{{selectOptions naciones selected=fuente.nat}}</select></label></div>

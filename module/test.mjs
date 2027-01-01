@@ -10,13 +10,13 @@ export const vale = T => exitos(T) >= (T.need || 1);
 
 /** Datos de la tarjeta a partir del estado guardado. */
 export async function pintaTest(T) {
-  const a = actorDe(T), s = exitos(T), ok = vale(T), pj = a?.type === "character", forzable = !T.passive && T.pushes > T.pushed && R.rerollable(T.dice, true).length > 0, b = [], normal = R.rerollable(T.dice).length;
+  const a = actorDe(T), s = exitos(T), ok = vale(T), pj = a?.type === "character", forzable = !T.passive && !T.done && T.pushes > T.pushed && R.rerollable(T.dice, true).length > 0, b = [], normal = R.rerollable(T.dice).length;
   if (forzable) {
     if (T.free) b.push({ do: "push", icon: "die", l: t("PushFree"), for: "owner", ones: 1, cls: "ws-fuerte" });
     else if (a?.isNPC || !a) { if (normal) b.push({ do: "push", icon: "die", l: t("PushFubar"), for: "gm", pay: 1 }); }
     else { if (normal) b.push({ do: "push", icon: "die", l: t("Push"), for: "owner", cls: ok ? "" : "ws-fuerte" }); if (R.duds(T.dice)) b.push({ do: "push", icon: "cigarette", l: t("PushLucky"), for: "owner", ones: 1, pay: 1 }); }
   }
-  if (!T.opp && !T.passive && !["request", "suppression"].includes(T.act?.type) && !(T.attack && T.attack.sup)) b.push({ do: "oppose", icon: "shield", l: t(T.attack?.melee ? "ParryDodge" : "Oppose"), for: "other" });
+  if (!T.opp && !T.done && !T.passive && !["request", "suppression"].includes(T.act?.type) && !(T.attack && T.attack.sup)) b.push({ do: "oppose", icon: "shield", l: t(T.attack?.melee ? "ParryDodge" : "Oppose"), for: "other" });
   if (ok && T.act && !T.done) b.unshift(...(BOTONES[T.act.type]?.(T, s) ?? []));
   if (!ok && T.act && !T.done) b.push(...(FALLOS[T.act.type]?.(T, s) ?? []));
   if (ok && pj && sobran(T) > 0) b.push({ do: "gainLucky", icon: "cigarette", l: t("TakeLucky", { n: sobran(T) }), for: "owner" });
@@ -37,6 +37,7 @@ export async function test(actor, skill, o = {}) {
   if (!actor) return void ui.notifications.warn(t("SelectActor"));
   const s = actor.system, sk = SKILLS[skill], tags = o.tags ?? [], cat = o.cat ?? "", mods = R.traitMods(s.mods, { skill, tags, cat });
   if (actor.has("stunned") && !o.passive) ui.notifications.warn(t("StunnedWarn", { n: actor.name }));
+  if (actor.has("incapacitated") && o.attack) ui.notifications.warn(t("IncapacitatedWarn", { n: actor.name }));
   const inmune = mods.find(m => m.immune && m.on); if (inmune) { await aviso(actor, tx(sk.l), [t("Immune", { n: inmune.name })], { tono: "bien" }); return { inmune: true }; }
   const moral = skill === "guts" && tags.some(x => ["suppression", "men", "hurt"].includes(x)), ciego = actor.has("blinded");
   const base = [{ l: tx(ATTRS[sk.at].l), n: s.attrs[sk.at] }, { l: tx(sk.l), n: s.skills[skill] }, { l: tx(ATTRS[sk.at].lv[Math.max(0, s.conds[sk.at] - 1)]), n: -s.conds[sk.at] }, ...(o.fixed ?? [])];
@@ -73,7 +74,7 @@ export async function test(actor, skill, o = {}) {
   }
   if ((v.lucky || solo) && !await actor.payReroll()) return null;
   const elegidos = [].concat(v.trait ?? []).map(i => mods[i]), { r, v: dice } = await d6s(pool), foco = actor.items.find(i => i.type === "talent" && i.system.key === "intenseFocus" && i.system.attr === sk.at);
-  const T = { actor: actor.uuid, name: actor.name, skill, title: o.title ?? tx(sk.l), sub: o.sub ?? "", parts: partes.map(({ l, n }) => ({ l, n })), dice, pushed: 0, pushes: s.talents.has("tinkerer") && skill === "tech" && !o.attack ? 2 : 1, passive: !!o.passive, free: elegidos.some(m => m.free), focus: !!foco, need: o.need ?? 1, spent: 0, tags, act: o.act ?? null, opp: null, notes: o.notes ?? [], attack: o.attack ? await o.attack(v, elegidos) : null };
+  const T = { actor: actor.uuid, name: actor.name, skill, title: o.title ?? tx(sk.l), sub: o.sub ?? "", parts: partes.map(({ l, n }) => ({ l, n })), dice, pushed: 0, pushes: s.talents.has("tinkerer") && skill === "tech" && !o.attack ? 2 : 1, passive: !!o.passive, free: elegidos.some(m => m.free), focus: !!foco, need: o.need ?? 1, spent: 0, tags, req: o.req ?? "", act: o.act ?? null, opp: null, notes: o.notes ?? [], attack: o.attack ? await o.attack(v, elegidos) : null };
   await o.after?.(v, T); const m = await publica(actor, await pintaTest(T), { test: T }, { rolls: [r] });
   if (o.opposeTo) await opone(o.opposeTo, { name: `${actor.name}: ${tx(sk.l)}`, s: R.successes(dice) });
   return m;
@@ -111,7 +112,8 @@ export async function request({ skill = "guts", hits = 0, tipo = "", mod = 0, mo
 }
 export async function answer(d, m, ev) {
   const quienes = game.user.isGM ? (canvas.tokens?.controlled ?? []).map(x => x.actor).filter(soldado) : [mio()]; const l = quienes.filter(Boolean); if (!l.length) return ui.notifications.warn(t("SelectActor"));
-  for (const a of l) await test(a, d.skill, { tags: d.tags, mod: d.mod, need: d.need, passive: d.passive, title: d.motivo || undefined, fast: ev?.shiftKey || l.length > 1, act: d.hits ? { type: "request", hits: d.hits, tipo: d.tipo || "hit" } : d.act ?? null });
+  const una = !!m.getFlag(ID, "request"), ya = a => una && game.messages.some(x => { const T = x.getFlag(ID, "test"); return T?.req === m.id && T.actor === a.uuid; });
+  for (const a of l) if (ya(a)) ui.notifications.info(t("AlreadyAnswered", { n: a.name })); else await test(a, d.skill, { req: m.id, tags: d.tags, mod: d.mod, need: d.need, passive: d.passive, title: d.motivo || undefined, fast: ev?.shiftKey || l.length > 1, act: d.hits ? { type: "request", hits: d.hits, tipo: d.tipo || "hit" } : d.act ?? null });
 }
 const falta = (T, s) => Math.max(0, T.act.hits - s);
 const cobra = (T, s) => { const n = falta(T, s); return n ? [{ do: "takeHits", icon: "wound", l: t("TakeDamage", { n }), for: "owner", cls: "ws-mal" }, ...(T.act.tipo === "hit" ? [] : [{ do: "takeHits", icon: "condition", l: t("OnlyCondition"), for: "gm", solo: 1 }])] : [{ do: "takeHits", icon: "check", l: t("AllCancelled"), for: "owner", cls: "ws-bien" }]; };
@@ -154,9 +156,10 @@ export async function applyHeal(m) {
     const filas = Object.entries(max).filter(([k, n]) => n > 0 || k === T.act.q), v = await pregunta({ titulo: t("ApplyHealing", { n: total }), contenido: `<p>${t("SplitHealing", { n: total, q: T.act.q === "end" ? t("Endurance") : tx(ATTRS[T.act.q].track) })}</p>${filas.map(([k, n]) => campo(`${k === "end" ? t("Endurance") : tx(ATTRS[k].track)} (${n})`, numero(k, k === T.act.q ? Math.min(n, total) : 0, { min: 0, max: n }))).join("")}` }); if (!v) return;
     let q = total; for (const [k] of [[T.act.q], ...filas]) if (!(k in h)) { h[k] = Math.min(q, v[k] ?? 0, max[k]); q -= h[k]; }
   }
-  await p.heal(h); return cierra(m, t("HealedNote", { n: p.name, h: Object.entries(h).filter(([, n]) => n).map(([k, n]) => `${k === "end" ? t("Endurance") : tx(ATTRS[k].track)} ${n}`).join(", ") }));
+  const gasto = Math.max(0, Object.values(h).reduce((x, n) => x + n, 0) - 1); await p.heal(h);
+  return cierra(m, t("HealedNote", { n: p.name, h: Object.entries(h).filter(([, n]) => n).map(([k, n]) => `${k === "end" ? t("Endurance") : tx(ATTRS[k].track)} ${n}`).join(", ") }), Math.min(gasto, sobran(T)));
 }
 BOTONES.stabilize = () => [{ do: "applyStab", icon: "bandage", l: t("Stabilize"), for: "owner", cls: "ws-bien" }];
 export async function applyStab(m) {
-  const T = estado(m), r = await tira("1d3"), n = Math.max(1, r.total - sobran(T)); await delegar("stabilize", { uuid: T.act.p, inj: T.act.inj }); return cierra(m, t("StabilizedNote", { n: fromUuidSync(T.act.p).name, r: n }));
+  const T = estado(m), r = await tira("1d3"), usa = Math.min(sobran(T), r.total - 1), n = r.total - usa; await delegar("stabilize", { uuid: T.act.p, inj: T.act.inj }); return cierra(m, t("StabilizedNote", { n: fromUuidSync(T.act.p).name, r: n }), usa);
 }

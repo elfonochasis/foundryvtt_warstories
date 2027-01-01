@@ -9,17 +9,18 @@ import { usar } from "./module/actions.mjs";
 import { dinamica, ocultaOrden, WSCombat } from "./module/combat.mjs";
 import { alPintar } from "./module/chat.mjs";
 import { HojaObjeto, HojaPJ, HojaPNJ, HojaVehiculo } from "./module/sheets.mjs";
-import { Creacion } from "./module/create.mjs";
+import { alistar } from "./module/create.mjs";
 import { abrirPuesto, pedir, refrescaPuesto } from "./module/table.mjs";
 import { buscarLaminas, importarManual, ropa } from "./module/manual.mjs";
 import { lengua } from "./module/packs.mjs";
+import { unaVez } from "./module/uno-a-uno.mjs";
 import { registrarSoporte } from "./module/soporte.mjs";
 
 const { ID, RUTA, t } = C;
 registrarSoporte({ id: ID, tipo: "system", titulo: "War Stories", repo: "https://github.com/elfonochasis/foundryvtt_warstories" });
 
 Hooks.once("init", () => {
-  game.warstories = { config: C, tables: TABLAS, test, attack, openPost: abrirPuesto, enlist: a => new Creacion(a).render({ force: true }), macro };
+  game.warstories = { config: C, tables: TABLAS, test, attack, openPost: abrirPuesto, enlist: alistar, macro };
   CONFIG.Actor.documentClass = WSActor; CONFIG.Item.documentClass = WSItem; CONFIG.Combat.documentClass = WSCombat; CONFIG.Combat.initiative = { formula: "1d10", decimals: 0 };
   Object.assign(CONFIG.Actor.dataModels, ACTORS); Object.assign(CONFIG.Item.dataModels, ITEMS); CONFIG.queries[QUERY] = alPreguntar;
   CONFIG.Actor.trackableAttributes = { character: { bar: ["end"], value: ["lucky", "fubar"] }, npc: { bar: ["end"], value: [] }, vehicle: { bar: ["chassis"], value: [] } };
@@ -58,7 +59,7 @@ Hooks.on("renderCompendiumDirectory", (app, el) => {
 const conSoldado = f => { const a = mio(); return a ? f(a) : void ui.notifications.warn(t("SelectActor")); };
 Hooks.on("getSceneControlButtons", c => {
   const h = c.tokens?.tools; if (!h) return; const pon = (name, title, icon, order, onChange, visible = true) => { h[name] = { name, title, icon, order, button: true, visible, onChange }; };
-  pon("wsPost", "WS.CommandPost", "fa-solid fa-tower-observation", 90, () => abrirPuesto()); pon("wsSheet", "WS.OpenMySheet", "fa-solid fa-id-badge", 91, () => conSoldado(a => a.sheet.render({ force: true }))); pon("wsAsk", "WS.AskTest", "fa-solid fa-bullhorn", 92, () => pedir(), game.user.isGM);
+  pon("wsPost", "WS.CommandPost", "fa-solid fa-tower-observation", 90, () => abrirPuesto()); pon("wsSheet", "WS.OpenMySheet", "fa-solid fa-id-badge", 91, () => conSoldado(a => a.sheet.render({ force: true }))); pon("wsAsk", "WS.AskTest", "fa-solid fa-bullhorn", 92, () => unaVez("pedir", pedir), game.user.isGM);
 });
 // Menú del combate: otra carta con Reflejos rápidos, o robar de nuevo.
 Hooks.on("getCombatantContextOptions", (app, menu) => {
@@ -67,7 +68,7 @@ Hooks.on("getCombatantContextOptions", (app, menu) => {
 });
 
 /** Usa un arma, un objeto o un talento desde la barra de macros. */
-function macro(tipo, nombre) { return conSoldado(a => { const i = a.items.find(x => x.type === tipo && x.name === nombre); return !i ? void ui.notifications.warn(t("NotFound", { a: a.name, n: nombre })) : tipo === "weapon" ? attack(a, i) : usar(i); }); }
+function macro(tipo, nombre) { return unaVez(`macro|${tipo}|${nombre}`, async () => conSoldado(a => { const i = a.items.find(x => x.type === tipo && x.name === nombre); return !i ? void ui.notifications.warn(t("NotFound", { a: a.name, n: nombre })) : tipo === "weapon" ? attack(a, i) : usar(i); })); }
 Hooks.on("hotbarDrop", (barra, d, hueco) => {
   const i = d.type === "Item" ? fromUuidSync(d.uuid) : null; if (!["weapon", "gear", "talent", "medal", "specialization"].includes(i?.type)) return;
   Macro.implementation.create({ name: i.name, type: "script", img: i.img, command: `game.warstories.macro(${JSON.stringify(i.type)}, ${JSON.stringify(i.name)});` }).then(m => game.user.assignHotbarMacro(m, hueco)); return false;

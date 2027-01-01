@@ -5,9 +5,10 @@ import * as X from "./content/tables.mjs";
 import { ENCOUNTERS, FEATURES, SCAVENGE, cifras } from "./content/campaign.mjs";
 import { BCFLAWS, BCVIRTUES, NATIONALITY, ROLES } from "./content/people.mjs";
 import { aviso, blancos, campo, caras, casilla, confirma, d6s, esc, fichas, fubarPool, jugadores, lista, mio, nombres, numero, pregunta, setFubar, soldado, tira } from "./cards.mjs";
-import { cierra, exitos, request, test } from "./test.mjs";
+import { cierra, exitos, request, sobran, test } from "./test.mjs";
 import { damageDialog, structural } from "./damage.mjs";
 import { itemsPorClave } from "./packs.mjs";
+import { unaVezCada } from "./uno-a-uno.mjs";
 
 const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
 const lee = k => game.settings.get(ID, k), pon = (k, v) => game.settings.set(ID, k, v), nombresSk = () => nombres(SKILLS);
@@ -55,7 +56,7 @@ export async function gastarFubar(k) {
   const [coste, l] = FUBAR[k], b = blancos().map(x => x.actor); let n = coste;
   if (k === "badluck") { const v = await pregunta({ titulo: tx(l), contenido: campo(t("Cost"), numero("n", 1, { min: 1, max: 3 })) }); if (!v) return; n = Math.max(1, Math.min(3, v.n)); }
   if (k === "jam" || k === "calamity") {
-    const armas = b.flatMap(a => a.items.filter(i => i.type === "weapon" && i.system.cat !== "melee" && !i.system.jammed)); if (!armas.length) return ui.notifications.warn(t("TargetWeapon"));
+    const armas = b.flatMap(a => a.items.filter(i => i.type === "weapon" && !(k === "jam" ? ["melee", "grenade", "mine"] : ["melee"]).includes(i.system.cat) && !i.system.jammed)); if (!armas.length) return ui.notifications.warn(t("TargetWeapon"));
     const v = await pregunta({ titulo: tx(l), contenido: fichas("i", Object.fromEntries(armas.map(i => [i.uuid, `${i.actor.name}: ${i.name}${i.system.w.q.reliable && k === "jam" ? " (2)" : ""}`])), armas[0].uuid, { cls: "ws-anchas" }) }); if (!v) return;
     const i = fromUuidSync(v.i); if (k === "jam" && i.system.w.q.reliable) n = 2; if (!await cobra(n)) return; await i.update({ "system.jammed": true }); return aviso(i.actor, tx(l), [t(k === "jam" ? "JamText" : "CalamityText", { n: i.name })], { tono: "mal" });
   }
@@ -102,7 +103,7 @@ export async function scavengeRoll(m) {
   const T = m.getFlag(ID, "test"), a = fromUuidSync(T.actor), rolls = [], l = []; let quedan = exitos(T), tope = 12, cien = 0;
   if (a?.system.talents.has("scavenger")) { const v = await pregunta({ titulo: t("Scavenge"), contenido: `<p>${t("ChooseHundred")}</p>${fichas("c", { 1: "100", 2: "200", 3: "300", 4: "400", 5: "500", 6: "600" }, 1)}` }); cien = Number(v?.c ?? 0); }
   while (quedan-- > 0 && tope-- > 0) { const r = await tira("3d6"), c = caras(r); if (cien) c[0] = cien; rolls.push(r); const i = c.reduce((s, x) => s * 6 + x - 1, 0); l.push(`<b>${cifras(i, 3)}.</b> ${esc(tx(SCAVENGE[i]))}`); if (i === 215) quedan += 4; }
-  await aviso(a, t("Finds"), l, { rolls }); return cierra(m, t("Finds"));
+  await aviso(a, t("Finds"), l, { rolls }); return cierra(m, t("Finds"), sobran(T));
 }
 
 /* Batalla (páginas 159 a 163) */
@@ -137,7 +138,7 @@ const ACCION = { start: misionNueva, session: sesionNueva, scene: otraEscena, xp
 export class Puesto extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     id: "ws-puesto", classes: [ID, "ws-hoja", "ws-puesto"], position: { width: 760, height: 820 }, window: { title: "WS.CommandPost", icon: "fa-solid fa-tower-observation", resizable: true },
-    actions: {
+    actions: unaVezCada({
       hacer(ev, el) { return ACCION[el.dataset.k]?.(); }, ficha(ev, el) { return fromUuidSync(el.dataset.uuid)?.sheet.render({ force: true }); },
       fubar(ev, el) { return setFubar(fubarPool() + Number(el.dataset.n)); }, gasto(ev, el) { return gastarFubar(el.dataset.k); },
       suerte(ev, el) { const a = fromUuidSync(el.dataset.uuid); return el.dataset.n > 0 ? a.gainLucky() : a.system.lucky > 0 ? a.update({ "system.lucky": a.system.lucky - 1 }) : null; },
@@ -145,7 +146,7 @@ export class Puesto extends HandlebarsApplicationMixin(ApplicationV2) {
       async empezar() { const b = foundry.utils.mergeObject(vacio(), lee("battle")); await pon("battle", { ...b, on: true, n: 0, da: Math.max(0, suma(b.a)), de: Math.max(0, suma(b.e)) }); }, async acabar() { await pon("battle", { ...lee("battle"), on: false }); },
       dado(ev, el) { const b = lee("battle"), k = el.dataset.k; return pon("battle", { ...b, [k]: Math.max(0, b[k] + Number(el.dataset.n)) }); }, amenaza(ev, el) { return impactoSecundarios(el.dataset.n); },
       marcha(ev, el) { const v = this.viaje(), sk = el.dataset.k; return request({ skill: sk, mod: v[sk], motivo: `${tx(SKILLS[sk].l)}: ${tx(X.TERRAIN[v.t.terrain].l)}, ${tx(X.PACE[v.t.pace].l)}` }); }
-    }
+    })
   };
   static PARTS = { hoja: { template: `${RUTA}/templates/post.hbs`, scrollable: [""] } };
   viaje() { const v = { terrain: "medium", pace: "patrol", veh: false, ...lee("travel") }, m = X.PACE[v.pace][v.veh ? "veh" : "foot"], [p, i] = X.TERRAIN[v.terrain].pi; return { t: v, perception: p + m.pi[0], infiltrate: i + m.pi[1], v: m.v[v.terrain] }; }

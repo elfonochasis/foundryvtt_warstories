@@ -113,3 +113,9 @@ test("el punto de entrada arranca en v13 y en v14, con todos sus ajustes traduci
     const c = { tokens: { tools: {} } }; for (const f of h.getSceneControlButtons) f(c); eq(Object.keys(c.tokens.tools).length, 3); for (const x of Object.values(c.tokens.tools)) assert.ok(dado(x.title), x.title);
   }
 });
+
+test("lo que falló en el Foundry real: doble clic y daño aplicado dos veces a la vez", async () => {
+  const { unaVezCada, enCola } = await import("../module/uno-a-uno.mjs"); let n = 0, v = 0; const A = unaVezCada({ async tirar() { n++; await new Promise(r => setTimeout(r, 5)); } }), w = { id: "v" }, b = { dataset: { k: "guts" } };
+  await Promise.all([A.tirar.call(w, null, b), A.tirar.call(w, null, b)]); assert.equal(n, 1); await A.tirar.call(w, null, b); assert.equal(n, 2);
+  const suma = () => enCola("x", async () => { const q = v; await new Promise(r => setTimeout(r, 2)); v = q + 1; }); await Promise.all([suma(), suma(), suma()]); assert.equal(v, 3);
+});

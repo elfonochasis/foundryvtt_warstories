@@ -4,6 +4,7 @@ import * as R from "./rules.mjs";
 import { CRITS, STRUCT, VCRITS } from "./content/tables.mjs";
 import { aviso, blancos, boton, campo, caras, casilla, d6s, delegar, distancia, fichaDe, fubarPool, GM, lista, nombres, numero, pintar, pregunta, publica, repinta, setFubar, tira } from "./cards.mjs";
 import { cierra, test } from "./test.mjs";
+import { enCola } from "./uno-a-uno.mjs";
 
 const doc = x => fromUuidSync(x.token)?.actor ?? fromUuidSync(x.uuid);
 /** Fichas dentro del radio de una explosión y hasta el doble (página 93). */
@@ -74,11 +75,13 @@ function pagador() { if (game.user.isGM) return { payReroll: pagaDJ }; const a =
 async function pagaDJ() { if (!fubarPool()) { ui.notifications.warn(t("NoFubar")); return false; } await setFubar(fubarPool() - 1); return true; }
 
 /** Aplica el resultado de la tarjeta al blanco y pide lo que venga después. */
-export async function applyDamage(m) {
-  const D = estado(m), a = doc(D); if (!a || D.applied) return; D.applied = 1; await repinta(m, "damage", D, pintaDamage);
-  if (!a.isOwner) return delegar("damage", { uuid: a.uuid, D: { left: D.left, track: D.track, crit: D.crit, loc: D.loc, veh: D.veh, ranged: D.ranged, blazing: D.blazing, o: { face: D.o.face } } }); return lands(a, D);
-}
-GM.damage = ({ uuid, D }) => { const a = fromUuidSync(uuid); return a && D ? lands(a, { ...D, left: Math.max(0, Math.min(30, Number(D.left) || 0)) }) : null; };
+export const applyDamage = m => delegar("damage", { id: m.id });
+/** Lo aplica el navegador del director activo, en fila: aunque pulsen dos personas a la vez, solo cuenta una. */
+GM.damage = ({ id }, user) => enCola(`dano|${id}`, async () => {
+  const m = game.messages.get(id); if (!m?.getFlag(ID, "damage")) return null; const D = estado(m), a = doc(D); if (!a || D.applied) return null;
+  if (user && !user.isGM && m.author !== user && !a.testUserPermission(user, "OWNER")) return null;
+  D.applied = 1; await repinta(m, "damage", D, pintaDamage); return lands(a, D);
+});
 async function lands(a, D) {
   if (D.veh) return hitVehicle(a, D);
   const s = a.system, simple = a.isNPC && !s.important, facil = simple && game.settings.get(ID, "easyTrack");

@@ -6,6 +6,7 @@ import { aviso, confirma, jugadores, tira } from "./cards.mjs";
 import { caraDe } from "./actor.mjs";
 import { itemsPorClave, porTipo } from "./packs.mjs";
 import { deFabrica } from "./plates.mjs";
+import { unaVezCada } from "./uno-a-uno.mjs";
 
 const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
 const K = Object.keys(ATTRS), SK = Object.keys(SKILLS), dado = async n => (await tira(`1d${n}`)).total, uno = l => (l ? tx(l[0] ?? l) : "");
@@ -42,12 +43,12 @@ export class Creacion extends HandlebarsApplicationMixin(ApplicationV2) {
   constructor(actor, o = {}) { super(o); this.actor = actor; this.s = nuevo(); this.s.name = actor.name.startsWith("Actor") || actor.name === game.i18n.localize("TYPES.Actor.character") ? "" : actor.name; this.s.key = "agi"; }
   static DEFAULT_OPTIONS = {
     id: "ws-alistamiento-{id}", classes: [ID, "ws-hoja", "ws-alistamiento"], position: { width: 860, height: 860 }, window: { title: "WS.Enlist", icon: "fa-solid fa-file-signature", resizable: true },
-    actions: {
+    actions: unaVezCada({
       modo(ev, el) { this.s.modo = el.dataset.v; this.s.traits = []; this.s.key = claves(this.s)[0] ?? ""; return this.render(); },
       elige(ev, el) { return this.elige(el.dataset.c, el.dataset.v); }, suma(ev, el) { return this.suma(el.dataset.c, Number(el.dataset.n)); }, async azar(ev, el) { return this.azar(el.dataset.c); },
       otra() { if (this.s.pw.length < 4) this.s.pw.push({ c: -1, j: -1, e: -1, sk: {}, trait: "" }); return this.render(); }, menos() { if (this.s.pw.length > 1) this.s.pw.pop(); return this.render(); },
       ir(ev, el) { this.element.querySelector(`[data-bloque="${el.dataset.k}"]`)?.scrollIntoView({ behavior: "auto", block: "start" }); }, terminar() { return this.terminar(); }
-    }
+    })
   };
   static PARTS = { hoja: { template: `${RUTA}/templates/create.hbs`, scrollable: [""] } };
   get(c) { return foundry.utils.getProperty(this.s, c); } pon(c, v) { foundry.utils.setProperty(this.s, c, v); }
@@ -120,3 +121,6 @@ export class Creacion extends HandlebarsApplicationMixin(ApplicationV2) {
     await a.createEmbeddedDocuments("Item", items); await a.update({ "system.end.value": a.system.end.max }); await this.close(); a.sheet.render({ force: true }); return aviso(a, t("Enlisted"), [t("EnlistedText", { n: a.name, r: a.system.role })], { tono: "bien" });
   }
 }
+/** Una sola ventana de alistamiento por personaje. */
+const abiertas = new Map();
+export function alistar(a) { let v = abiertas.get(a.id); if (!v || v.state < 0) abiertas.set(a.id, v = new Creacion(a)); return v.render({ force: true }); }

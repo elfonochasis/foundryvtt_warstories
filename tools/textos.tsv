@@ -49,6 +49,7 @@ AirborneNote|Los paracaidistas reciben Paracaidista I y necesitan al menos 3 en 
 AllCancelled|Todo anulado|All cancelled
 Allies|aliados|allies
 Ally|aliado|ally
+AlreadyAnswered|{n} ya ha respondido.|{n} has already answered.
 AlreadyLoaded|{n} ya está listo para disparar.|{n} is already loaded.
 AlreadyRallied|Ya se ha reanimado a {n} en esta escena.|{n} has already been rallied this scene.
 AlreadyRedrawn|Ya has cambiado tu carta en este asalto.|You already redrew your card this Round.
@@ -75,7 +76,7 @@ AskGMRedraw|Pídele al DJ que te dé otra carta desde el menú del combate.|Ask 
 AskInfiltrate|Pedir Infiltración|Ask for Infiltrate
 AskPerception|Pedir Percepción|Ask for Perception
 AskTest|Pedir una prueba|Ask for a test
-AssignConditions|Reparte {n} estados más: púlsalos en el atributo que prefieras.|Assign {n} more Conditions: click them on the Attribute you prefer.
+AssignConditions|Estados por repartir: {n}. Púlsalos en el atributo que prefieras.|Conditions left to assign: {n}. Click them on the Attribute you prefer.
 Attack|Ataque|Attack
 AttackDice|Dados de ataque|Attack dice
 AttackWith|Atacar con {n}|Attack with {n}
@@ -93,7 +94,7 @@ BackgroundCharacters|Secundarios|Background characters
 Battle|Batalla|Battle
 BattlePool|Reserva de batalla|Battle pool
 BattleRoll|Tirada de batalla {n}|Battle roll {n}
-BattleSuccesses|{d} dados, {n} éxitos|{d} dice, {n} successes
+BattleSuccesses|dados: {d}, éxitos: {n}|dice: {d}, successes: {n}
 BattleWon|Sin dados, se retira: {l}.|Out of dice, falls back: {l}.
 BecomeSuppressed|Queda suprimido|Become Suppressed
 Bipod|Bípode|Bipod
@@ -172,7 +173,7 @@ DeleteAsk|¿Eliminar «{n}»?|Delete “{n}”?
 Description|Descripción|Description
 DetailOf|Detalle: {n}|Detail: {n}
 Dice|Dados|Dice
-DiceAttack|{n} dados: {s} éxitos|{n} dice: {s} successes
+DiceAttack|Dados: {n}. Éxitos: {s}|Dice: {n}. Successes: {s}
 DiceShort|dados|dice
 DiesIn|Muere en|Dies in
 DirtText|Se echa al suelo.|Hits the dirt.
@@ -183,7 +184,7 @@ Draw|Empuñar|Draw
 DropsItems|{n} suelta lo que lleva en las manos.|{n} drops whatever they were holding.
 DuckAndWeave|Agacharse y zigzaguear|Duck and Weave
 Dying|Se muere|Dying
-DyingText|Le quedan {n} asaltos si nadie lo estabiliza.|{n} Rounds left unless someone stabilizes them.
+DyingText|Asaltos que le quedan si nadie lo estabiliza: {n}.|Rounds left unless someone stabilizes them: {n}.
 EasySuppressed|2 o más de daño: suprimido sin tirada.|2 or more damage: Suppressed, no roll.
 Edit|Editar|Edit
 Effects|Efectos|Effects
@@ -204,7 +205,7 @@ Equipped|En uso|In use
 Exposed|A la vista|Exposed
 ExposedTip|Las partes a la vista no cuentan con la cobertura si el daño es crítico.|Exposed parts get no cover if the damage is Critical.
 ExtraCards|Cartas: {l}|Cards: {l}
-ExtraSplit|Tienes {n} éxitos de más: al daño, a otro blanco o a la iniciativa.|You have {n} extra successes: to damage, another target or initiative.
+ExtraSplit|Éxitos de más: {n}. Van al daño, a otro blanco o a la iniciativa.|Extra successes: {n}. Spend them on damage, another target or initiative.
 Facing|Cara del blindaje|Armor facing
 FallMeters|Metros de caída|Fall, in meters
 Fast|Rápida|Fast
@@ -279,6 +280,7 @@ InSight|A la vista|In sight
 InTank|En un carro|In a tank
 Incapacitated|Incapacitado|Incapacitated
 IncapacitatedText|Fuera de la escena hasta recuperar un punto de Resistencia.|Out of the scene until they regain a point of Endurance.
+IncapacitatedWarn|{n} está incapacitado.|{n} is Incapacitated.
 Inconsequential|Sin consecuencias|Inconsequential
 Injuries|Heridas críticas|Critical injuries
 Inspired|Inspirado|Inspired
@@ -310,7 +312,7 @@ LuckyFull|Ya tienes {n} Golpes de Suerte.|You already hold {n} Lucky Strikes.
 LuckyGiven|Le pasa un Golpe de Suerte a {n}.|Passes a Lucky Strike to {n}.
 LuckyHits|Impactos fortuitos|Lucky hits
 LuckyHitsNo|Ninguna bala acierta.|No bullet finds its mark.
-LuckyHitsYes|{n} impactos. Elige el blanco y tira el daño.|{n} hits. Pick the target and roll damage.
+LuckyHitsYes|Impactos: {n}. Elige el blanco y tira el daño.|Hits: {n}. Pick the target and roll damage.
 LuckyRefused|No se ha podido pasar: puede que ya tenga el máximo.|It couldn't be passed: they may already hold the maximum.
 LuckyStrike|Golpe de Suerte|Lucky Strike
 LuckyStrikes|Golpes de Suerte|Lucky Strikes
@@ -333,7 +335,7 @@ Melee|Cuerpo a cuerpo|Melee
 Minor|Leve|Minor
 MissingCrew|Ayudantes que faltan|Missing crew
 Mission|Misión|Mission
-MissionStarted|{n} soldados con un Golpe de Suerte cada uno. El DJ empieza con un FUBAR.|{n} soldiers with one Lucky Strike each. The GM starts with one FUBAR.
+MissionStarted|Soldados con un Golpe de Suerte: {n}. El DJ empieza con un FUBAR.|Soldiers with one Lucky Strike: {n}. The GM starts with one FUBAR.
 MissionXP|Por la misión, a todos|For the mission, everyone
 Moderate|Moderado|Moderate
 Modifier|Modificador|Modifier
@@ -416,7 +418,7 @@ OpenTraits|Buscar rasgos|Browse traits
 OpenWeapons|Buscar armas|Browse weapons
 Oppose|Oponerse|Oppose
 OpposedBy|{n} anula {s}|{n} cancels {s}
-OrderText|{n} aliados actúan en tu carta con una acción lenta.|{n} allies act on your card with a Slow Action.
+OrderText|Aliados que actúan en tu carta con una acción lenta: {n}.|Allies who act on your card with a Slow Action: {n}.
 OtherLanguages|Otros idiomas|Other languages
 OutOfRange|{d} m queda fuera del alcance de {n}.|{d} m is out of range for {n}.
 OutOfSight|Fuera de la vista|Out of sight
@@ -475,7 +477,7 @@ RerollDamage|Repetir el daño|Re-roll damage
 Rerolled|Tirada repetida|Re-rolled
 Rest|Descansar|Rest
 RestBlocked|{n} sigue sin estabilizar: no puede recuperarse descansando.|{n} isn't stabilized: rest won't help yet.
-RestDone|{h} horas de descanso: +{e} de Resistencia.|{h} hours of rest: +{e} Endurance.
+RestDone|Descanso de {h} h: +{e} de Resistencia.|{h} h of rest: +{e} Endurance.
 RestText|Cada hora recupera 1 de Resistencia y quita un estado, empezando por el peor.|Each hour restores 1 Endurance and removes one Condition, worst first.
 Ring|Distancia a la explosión|Distance from the blast
 Role|Papel|Role
@@ -512,7 +514,7 @@ Skills|Habilidades|Skills
 SkillsArch|Una de nivel 3, dos de nivel 2 y tres de nivel 1. La de nivel 3, de tu arquetipo: {l}.|One at level 3, two at level 2 and three at level 1. The level 3 skill must be from your archetype: {l}.
 Slow|Lenta|Slow
 Smoke|Humo|Smoke
-SmokeText|Visibilidad -3 durante {a} asaltos, -2 otros {b} y -1 otros {c}.|Visibility -3 for {a} Rounds, -2 for {b} more and -1 for {c} more.
+SmokeText|Visibilidad por asaltos: -3 ({a}), después -2 ({b}) y por último -1 ({c}).|Visibility by Rounds: -3 ({a}), then -2 ({b}) and finally -1 ({c}).
 Soldier|Soldado|Soldier
 SpareClips|Cargadores de repuesto|Spare magazines
 Specialization|Especialización|Specialization
@@ -530,7 +532,7 @@ StabDice|Dados para estabilizar|Dice to stabilize
 StabMod|Mod. para estabilizar|Stabilize modifier
 Stabilize|Estabilizar|Stabilize
 Stabilized|Estabilizada|Stabilized
-StabilizedNote|{n}, estabilizado tras {r} asaltos de trabajo|{n} stabilized after {r} Rounds of work
+StabilizedNote|{n}, estabilizado. Asaltos de trabajo: {r}|{n} stabilized. Rounds of work: {r}
 Stalemate|Cinco tiradas sin vencedor: tablas.|Five rolls without a winner: stalemate.
 StartBattle|Empezar la batalla|Start the battle
 StartMission|Empezar misión|Start mission
@@ -548,7 +550,7 @@ Suppressed|Suprimido|Suppressed
 SuppressedWarn|{n} está suprimido: solo le queda la acción rápida.|{n} is Suppressed: only a Fast Action left.
 Suppression|Supresión|Suppression
 TakeDamage|Sufrir {n} de daño|Take {n} damage
-TakeLucky|Guardar un Golpe de Suerte ({n} éxitos de más)|Keep a Lucky Strike ({n} extra)
+TakeLucky|Guardar un Golpe de Suerte (éxitos de más: {n})|Keep a Lucky Strike ({n} extra)
 Talent|Talento|Talent
 TalentOrSpec|Un talento o una especialización|One Talent or one Specialization
 Talents|Talentos|Talents
@@ -564,7 +566,7 @@ TierTwo|Nivel II|Tier II
 ToChat|Mostrar|Show
 ToDamage|Al daño|To damage
 ToInitiative|A la iniciativa|To initiative
-TooManyExtras|Solo tienes {n} éxitos de más para repartir.|You only have {n} extra successes to spend.
+TooManyExtras|Éxitos de más para repartir: {n}.|Extra successes to spend: {n}.
 TrackFull|Ese atributo no admite más estados.|That Attribute can't take more Conditions.
 Traits|Rasgos|Traits
 TraitsAndGear|Rasgos y equipo|Traits and gear

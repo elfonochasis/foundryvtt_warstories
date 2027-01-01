@@ -8,7 +8,8 @@ import { attack, drive, loadGun } from "./attack.mjs";
 import { ACCIONES, avanzar, desatascar, gastarSuerte, usar } from "./actions.mjs";
 import { armaImg, cabecera } from "./plates.mjs";
 import { lengua } from "./packs.mjs";
-import { Creacion } from "./create.mjs";
+import { alistar } from "./create.mjs";
+import { unaVezCada } from "./uno-a-uno.mjs";
 
 const { ID, RUTA, t, tx, icono } = C;
 const { HandlebarsApplicationMixin } = foundry.applications.api, { ActorSheetV2, ItemSheetV2 } = foundry.applications.sheets;
@@ -33,10 +34,13 @@ export function filaArma(i, a) {
   return { id: i.id, name: i.name, img: armaImg(i) || i.img, lamina: !!armaImg(i), cat: tx(C.CATS[s.cat].l), dados: tirador?.system.dice ? Math.max(0, tirador.system.dice[s.skill] + w.bonus) : R.signo(w.bonus), dmg: R.signo(w.dmg), blast: w.blast, alcance: w.melee ? t("Melee") : `${r.short} m`, alcances: w.melee ? "" : Object.entries(r).map(([k, m]) => `${tx(C.BANDS[k].l)} ${m} m`).join(", "), rof: w.rof, q, ammo: cargador(i), jammed: s.jammed, equipped: s.equipped, braced: s.braced, platform: !!w.q.platform, qty: s.qty, contable: ["grenade", "mine"].includes(s.cat), spare: s.ammo.spare, resumen: i.resumen };
 }
 
+/** El nombre puede ocupar varias líneas, pero Intro lo da por terminado. */
+const nombreListo = el => el.querySelector(".ws-nombre")?.addEventListener("keydown", ev => { if (ev.key === "Enter") { ev.preventDefault(); ev.target.blur(); } });
+
 class Base extends HandlebarsApplicationMixin(ActorSheetV2) {
   static DEFAULT_OPTIONS = {
     classes: [ID, "ws-hoja"], window: { resizable: true }, form: { submitOnChange: true, closeOnSubmit: false },
-    actions: {
+    actions: unaVezCada({
       imagen, editar() { this._edicion = !this._edicion; return this.render(); }, abrir(ev, el) { return this.item(el)?.sheet.render({ force: true }); },
       async borrar(ev, el) { const i = this.item(el); if (i && (ev.shiftKey || await confirma(t("Delete"), t("DeleteAsk", { n: esc(i.name) })))) return i.delete(); },
       ir(ev, el) { const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches; this.element.querySelector(`[data-seccion="${el.dataset.k}"]`)?.scrollIntoView({ behavior: quieto ? "auto" : "smooth", block: "start" }); },
@@ -47,16 +51,18 @@ class Base extends HandlebarsApplicationMixin(ActorSheetV2) {
       estado(ev, el) { const k = el.dataset.k, n = Number(el.dataset.n), v = this.actor.system.conds[k]; return this.actor.cond(k, n === v ? n - 1 : n); },
       efecto(ev, el) { return this.actor.efecto(el.dataset.k, !this.actor.has(el.dataset.k)); }, accion(ev, el) { return ACCIONES[el.dataset.k][2](this.actor); }, gasto(ev, el) { const k = el.dataset.k; return this.actor.update({ [`system.act.${k}`]: !this.actor.system.act[k] }); },
       usar(ev, el) { return usar(this.item(el)); }, suerte() { return gastarSuerte(this.actor); }, cigarro(ev, el) { const n = Number(el.dataset.n), v = this.actor.system.lucky; return n > v ? this.actor.update({ "system.lucky": n }) : gastarSuerte(this.actor); }, fubar(ev, el) { const n = Number(el.dataset.n), v = this.actor.system.fubar; return this.actor.update({ "system.fubar": n === v ? n - 1 : n }); },
-      avanzar() { return avanzar(this.actor); }, crear() { return new Creacion(this.actor).render({ force: true }); }, compendio(ev, el) { return game.packs.get(`${ID}.${el.dataset.pack}-${lengua()}`)?.render({ force: true }); },
+      avanzar() { return avanzar(this.actor); }, crear() { return alistar(this.actor); }, compendio(ev, el) { return game.packs.get(`${ID}.${el.dataset.pack}-${lengua()}`)?.render({ force: true }); },
       async nuevo(ev, el) { const type = el.dataset.type, [i] = await this.actor.createEmbeddedDocuments("Item", [{ type, name: t("NewItem", { n: game.i18n.localize(`TYPES.Item.${type}`) }) }]); return i.sheet.render({ force: true }); },
       idioma(ev, el) { const l = this.actor.toObject().system.languages, q = el.dataset.q; if (q === "mas") l.push({ name: "", level: 1 }); else l.splice(Number(el.dataset.i), 1); return this.actor.update({ "system.languages": l }); }
-    }
+    })
   };
   _edicion = false; get actor() { return this.document; }
   item(el) { return this.actor.items.get(el.closest("[data-item-id]")?.dataset.itemId); }
   _processFormData(ev, form, datos) { const d = super._processFormData(ev, form, datos), s = d.system; if (s) { for (const k of ["flaws", "virtues"]) if (typeof s[k] === "string") s[k] = comas(s[k]); aListas(s, this.document.toObject().system); } return d; }
   async _onRender(ctx, o) {
-    await super._onRender(ctx, o); this.element.querySelectorAll("[data-item-id][draggable='true']").forEach(el => el.addEventListener("dragstart", ev => { const i = this.item(el); if (i) ev.dataTransfer.setData("text/plain", JSON.stringify(i.toDragData())); }));
+    await super._onRender(ctx, o); nombreListo(this.element); this.element.querySelectorAll("[data-item-id][draggable='true']").forEach(el => el.addEventListener("dragstart", ev => { const i = this.item(el); if (i) ev.dataTransfer.setData("text/plain", JSON.stringify(i.toDragData())); }));
+    // Foundry apaga todos los botones a quien solo mira la hoja o la abre desde un compendio: moverse y abrir objetos no cambia nada.
+    for (const b of this.element.querySelectorAll("button[data-action='ir'], button[data-action='abrir']")) b.disabled = false;
     // La barra de secciones marca dónde está el lector.
     const p = this.element.querySelector(".ws-pagina"), n = [...this.element.querySelectorAll(".ws-indice [data-k]")]; if (!p || !n.length) return;
     const ver = () => { const y = p.getBoundingClientRect().top + 90; let k = n[0].dataset.k; for (const s of p.querySelectorAll("[data-seccion]")) if (s.getBoundingClientRect().top <= y) k = s.dataset.seccion; if (p.scrollTop + p.clientHeight >= p.scrollHeight - 4) k = n.at(-1).dataset.k; for (const b of n) b.toggleAttribute("aria-current", b.dataset.k === k); };
@@ -97,13 +103,13 @@ const PUESTOS = { driver: ["Conductor", "Driver"], commander: ["Comandante", "Co
 export class HojaVehiculo extends Base {
   static DEFAULT_OPTIONS = {
     classes: ["ws-vehiculo"], position: { width: 820, height: 820 },
-    actions: {
+    actions: unaVezCada({
       chasis(ev, el) { const n = Number(el.dataset.n), v = this.actor.system.chassis.value; return this.actor.update({ "system.chassis.value": n === v ? n - 1 : n }); }, conducir(ev, el) { return drive(this.actor, el.dataset.k === "ram"); }, cargar() { return loadGun(this.actor); },
       placa(ev, el) { const k = el.dataset.k, s = this.actor.system; return this.actor.update({ [`system.lost.${k}`]: Math.max(0, Math.min(s.armor[k], s.lost[k] + (ev.shiftKey ? -1 : 1))) }); },
       async subir() { const l = [...new Set([...(canvas.tokens?.controlled ?? []).map(x => x.actor), mio()])].filter(a => soldado(a) && !this.actor.system.crew.some(c => c.uuid === a.uuid)); if (!l.length) return ui.notifications.info(t("CrewHint")); const c = this.actor.toObject().system.crew, usados = new Set(c.map(x => x.post)), libre = () => ["driver", "gunner", "commander", "loader", "machineGunner", "radio"].find(p => !usados.has(p)) ?? "passenger"; for (const a of l) { const post = libre(); usados.add(post); c.push({ uuid: a.uuid, post }); } return this.actor.update({ "system.crew": c }); },
       bajar(ev, el) { const c = this.actor.toObject().system.crew; c.splice(Number(el.dataset.i), 1); return this.actor.update({ "system.crew": c }); }, quitarCritico(ev, el) { const c = this.actor.toObject().system.crits; c.splice(Number(el.dataset.i), 1); return this.actor.update({ "system.crits": c }); },
       async otroCritico() { const v = await pregunta({ titulo: t("Critical"), contenido: `${fichas("loc", nombres(C.VLOCS), "body")}<label class="ws-campo"><span>1-10</span><input type="number" name="n" min="1" max="10" value="2"></label>` }); if (v) return (await import("./damage.mjs")).vehicleCritical(this.actor, v.loc, Math.max(1, Math.min(10, v.n))); }
-    }
+    })
   };
   static PARTS = { hoja: { template: `${RUTA}/templates/vehicle.hbs`, scrollable: [""] } };
   async _onDropActor(ev, a) { if (!soldado(a) || !this.isEditable) return null; const c = this.actor.toObject().system.crew; if (c.some(x => x.uuid === a.uuid)) return null; c.push({ uuid: a.uuid, post: c.some(x => x.post === "driver") ? "gunner" : "driver" }); return this.actor.update({ "system.crew": c }); }
@@ -120,14 +126,14 @@ export class HojaVehiculo extends Base {
 export class HojaObjeto extends HandlebarsApplicationMixin(ItemSheetV2) {
   static DEFAULT_OPTIONS = {
     classes: [ID, "ws-hoja", "ws-objeto"], position: { width: 580, height: 660 }, window: { resizable: true }, form: { submitOnChange: true, closeOnSubmit: false },
-    actions: {
+    actions: unaVezCada({
       imagen, otroMod(ev, el) { const g = el.dataset.g; return this.document.update({ [`system.${g}`]: [...this.document.toObject().system[g], { sk: this.document.system.skill || "*", dice: 1, cond: "" }] }); }, quitarMod(ev, el) { const g = el.dataset.g, l = this.document.toObject().system[g]; l.splice(Number(el.dataset.i), 1); return this.document.update({ [`system.${g}`]: l }); },
       calidad(ev, el) { const k = el.dataset.k, v = this.document.system.qualities[k]; return this.document.update({ [`system.qualities.${k}`]: v ? false : C.QUALITIES[k].n ? 1 : true }); }
-    }
+    })
   };
   static PARTS = { hoja: { template: `${RUTA}/templates/item.hbs`, scrollable: [""] } };
   _processFormData(ev, form, datos) { const d = super._processFormData(ev, form, datos); if (d.system) aListas(d.system, this.document.toObject().system); return d; }
-  async _onRender(ctx, o) { await super._onRender(ctx, o); this.element.querySelectorAll("[data-calidad]").forEach(i => i.addEventListener("change", ev => { ev.stopPropagation(); this.document.update({ [`system.qualities.${i.dataset.calidad}`]: Number(i.value) || 1 }); })); }
+  async _onRender(ctx, o) { await super._onRender(ctx, o); nombreListo(this.element); this.element.querySelectorAll("[data-calidad]").forEach(i => i.addEventListener("change", ev => { ev.stopPropagation(); this.document.update({ [`system.qualities.${i.dataset.calidad}`]: Number(i.value) || 1 }); })); }
   async _prepareContext(o) {
     const ctx = await super._prepareContext(o), i = this.document, s = i.system, bolsas = i.actor?.items.filter(x => x.type === "gear" && x.system.cap && x !== i) ?? [], sks = { "*": t("AnyTest"), ...Object.fromEntries(Object.entries(C.ATTRS).map(([k, a]) => [`*${k}`, t("TestsOf", { n: tx(a.l) })])), ...nombres(C.SKILLS) };
     const mods = g => (s[g] ?? []).map((m, n) => ({ ...m, n, g, opciones: { ...(m.sk in sks ? {} : { [m.sk]: m.sk.split(",").map(k => sks[k] ?? k).join(", ") }), ...sks } }));

@@ -1,6 +1,7 @@
 /** Tarjetas de chat, diálogos y utilidades comunes. */
 import { ID, RUTA, t, tx } from "./config.mjs";
 import { aplicarModo } from "./modos.mjs";
+import { enCola } from "./uno-a-uno.mjs";
 
 export const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
 export const pintar = (p, d) => foundry.applications.handlebars.renderTemplate(`${RUTA}/templates/${p}.hbs`, d);
@@ -72,11 +73,12 @@ export const fichaDe = a => a?.token?.object ?? a?.getActiveTokens?.()[0] ?? nul
 export const GM = {};
 export const QUERY = `${ID}.do`;
 export async function delegar(que, datos) {
-  if (game.user.isGM) return GM[que](datos);
-  const dj = game.users.activeGM; if (!dj) return void ui.notifications.warn(t("NeedGM"));
+  // Siempre en el mismo navegador, también si hay dos directores: así nada se aplica dos veces.
+  const dj = game.users.activeGM; if (!dj && !game.user.isGM) return void ui.notifications.warn(t("NeedGM"));
+  if (!dj || dj === game.user) return GM[que](datos, game.user);
   return dj.query(QUERY, { que, datos }, { timeout: 30000 });
 }
-export const alPreguntar = async ({ que, datos }) => { if (!game.user.isGM || !Object.hasOwn(GM, que)) return null; const r = await GM[que](datos ?? {}); return r === undefined ? true : JSON.parse(JSON.stringify(r)); };
+export const alPreguntar = async ({ que, datos }, { user } = {}) => { if (!game.user.isGM || !Object.hasOwn(GM, que)) return null; const r = await GM[que](datos ?? {}, user ?? null); return r === undefined ? true : JSON.parse(JSON.stringify(r)); };
 
 /** Guarda el estado de una tarjeta y la vuelve a pintar. */
 export async function repinta(m, clave, estado, pinta, rolls) {
@@ -88,4 +90,4 @@ GM.message = ({ id, clave, estado, content }) => ["test", "damage", "used"].incl
 /** Fondo de FUBAR del DJ. */
 export const fubarPool = () => game.settings.get(ID, "fubar");
 export const setFubar = n => (game.user.isGM ? game.settings.set(ID, "fubar", Math.max(0, n)) : null);
-GM.fubar = ({ n = 1 }) => setFubar(fubarPool() + Math.max(0, Math.min(1, n)));
+GM.fubar = ({ n = 1 }) => enCola("fubar", () => setFubar(fubarPool() + Math.max(0, Math.min(1, n))));

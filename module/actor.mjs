@@ -2,6 +2,7 @@
 import { ATTRS, EFFECTS, ID, icono, foto, t, tx } from "./config.mjs";
 import * as R from "./rules.mjs";
 import { FATIGUE } from "./content/tables.mjs";
+import { enCola } from "./uno-a-uno.mjs";
 import { aviso, delegar, fichas, fubarPool, GM, pregunta, setFubar, tira } from "./cards.mjs";
 
 const nombreActor = { character: "helmet-character", npc: "helmet-npc", vehicle: "vehicle" };
@@ -38,9 +39,10 @@ export class WSActor extends Actor {
   }
   /** Se queda sin Resistencia o sin sitio para más estados. */
   async down(tipo = "hit") {
-    await this.efecto("incapacitated", true); if (this.isNPC && !this.system.important && !this.system.bc) await this.vencido();
-    if (tipo === "men" && !this.isNPC) await this.combatFatigue();
+    const ya = this.has("incapacitated"); await this.efecto("incapacitated", true); if (this.isNPC && !this.system.important && !this.system.bc) await this.vencido();
     if (this.has("bleeding") && !this.system.dying) await this.agoniza("1d6");
+    if (ya) return; // Ya estaba fuera: no se avisa ni se tira otra vez la fatiga de combate.
+    if (tipo === "men" && !this.isNPC) await this.combatFatigue();
     await aviso(this, t("Incapacitated"), [t("IncapacitatedText")], { tono: "mal" });
   }
   vencido() { const l = game.combat?.combatants?.filter(c => c.actor === this || c.actor?.uuid === this.uuid) ?? []; return Promise.all(l.filter(c => c.isOwner).map(c => c.update({ defeated: true }))); }
@@ -95,7 +97,7 @@ const acotado = u => { const a = fromUuidSync(u); return a instanceof Actor ? a 
 GM.hurt = ({ uuid, n, o = {} }) => acotado(uuid)?.hurt(n, { track: o.track in ATTRS ? o.track : undefined, tipo: ["hit", "fis", "men"].includes(o.tipo) ? o.tipo : "hit", conds: o.conds !== false, end: o.end !== false });
 GM.heal = ({ uuid, h = {}, marca }) => acotado(uuid)?.heal(h, marca);
 GM.effect = ({ uuid, id, active }) => (id in EFFECTS && id !== "dead" ? acotado(uuid)?.efecto(id, !!active).then?.(() => true) : null);
-GM.lucky = async ({ de, a }) => { const x = acotado(de), y = acotado(a); if (!x || !y || x.system.lucky < 1 || y.system.lucky >= y.system.luckyMax) return false; await x.update({ "system.lucky": x.system.lucky - 1 }); await y.update({ "system.lucky": y.system.lucky + 1 }); return true; };
+GM.lucky = ({ de, a }) => enCola("suerte", async () => { const x = acotado(de), y = acotado(a); if (!x || !y || x.system.lucky < 1 || y.system.lucky >= y.system.luckyMax) return false; await x.update({ "system.lucky": x.system.lucky - 1 }); await y.update({ "system.lucky": y.system.lucky + 1 }); return true; });
 
 export class WSItem extends Item {
   static getDefaultArtwork(d) { return { img: icono({ weapon: "cat-rifle", gear: "gear", specialization: "spec", talent: "talent", injury: "injury", trauma: "trauma", medal: "medal" }[d.type] ?? "gear") }; }
