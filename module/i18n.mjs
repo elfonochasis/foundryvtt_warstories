@@ -9,8 +9,7 @@ const registrados = {};
 const porTexto = new Map();
 
 /** Texto de datos que no cuelga de una ruta fija (argumento de una función al importar): se reconoce por su texto en español. */
-export function D(clave, texto) { for (const x of [texto].flat()) porTexto.set(x, clave); return texto; }
-const par = v => Array.isArray(v) && v.length === 2 && v.every(x => typeof x === "string");
+export function D(clave, texto) { porTexto.set(texto, clave); return texto; }
 
 export function t(clave, datos) {
   const i = globalThis.game?.i18n;
@@ -30,7 +29,6 @@ function traduce(o, ruta) {
   for (const [k, v] of Object.entries(o)) {
     const r = `${ruta}.${k === "" ? "_" : k}`;
     if (typeof v === "string") { const c = i?.has?.(r) ? r : porTexto.get(v); if (c && i?.has?.(c)) o[k] = i.localize(c); }
-    else if (par(v)) { const c = i?.has?.(r) ? r : porTexto.get(v[0]) ?? porTexto.get(v[1]); if (c && i?.has?.(c)) o[k] = [i.localize(c), i.localize(c)]; }   // [español, inglés]
     else if (v && typeof v === "object") traduce(v, r);
   }
 }
