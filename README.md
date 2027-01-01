@@ -24,6 +24,8 @@ https://github.com/elfonochasis/foundryvtt_warstories/releases/latest/download/s
 
 Cada commit en `main` publica una versión nueva y Foundry avisa de la actualización.
 
+La [wiki](https://github.com/elfonochasis/foundryvtt_warstories/wiki) explica cómo se usa el sistema en Foundry: la hoja, las tiradas, las herramientas del director y los ajustes.
+
 ## La hoja
 
 Una sola página con scroll e índice. El diseño está explicado en [`DESIGN.md`](DESIGN.md).
@@ -84,6 +86,10 @@ El sistema no reparte las ilustraciones ni los textos del libro. Si tienes el PD
 - **Golpe al riñón:** el talento aparece en una tabla sin descripción, y así está.
 - **Enemigos corrientes:** siguen la regla rápida de las páginas 102 y 113. Se puede desactivar.
 - **Edad, equipo civil y lesiones permanentes** los decidís en la mesa.
+
+## Traducir
+
+Todo el texto del sistema está en `lang/es.json`. Para traducirlo, copia ese archivo como `lang/xx.json` (con el código del idioma), traduce los textos sin tocar las claves ni lo que va entre llaves, como `{nombre}`, y añádelo a `languages` en `system.json`. Los pasos y detalles están en la [wiki](https://github.com/elfonochasis/foundryvtt_warstories/wiki/Traducir). Las traducciones son bienvenidas como *pull request*.
 
 ## Soporte y otros sistemas
 

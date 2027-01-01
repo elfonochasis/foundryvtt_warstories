@@ -1,7 +1,11 @@
+import { registraDatos } from "./i18n.mjs";
 /** Datos fijos de las reglas. Los textos de contenido van en parejas [español, inglés] y los lee tx(). */
 export const ID = "warstories", RUTA = `systems/${ID}`;
 export const esES = () => /^(es|ca|gl|eu|ast)/.test(globalThis.game?.i18n?.lang ?? "es");
-export const tx = v => (Array.isArray(v) ? v[esES() ? 0 : 1] : v ?? "");
+/** Hash del texto español de un par [español, inglés]: su clave es «warstories.Par.<hash>» en lang/*.json. */
+const hashPar = s => { let h = 0x811c9dc5; for (const c of s) { h ^= c.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36); };
+const parTraducido = p => { const k = `warstories.Par.${hashPar(p[0])}`; return globalThis.game?.i18n?.has?.(k, false) ? game.i18n.localize(k) : null; };   // sin recurrir al inglés: el catalán, p. ej., sigue eligiendo el español del par
+export const tx = v => (Array.isArray(v) && parTraducido(v)) || (Array.isArray(v) ? v[esES() ? 0 : 1] : v ?? "");
 export const t = (k, d) => (d ? game.i18n.format(`WS.${k}`, d) : game.i18n.localize(`WS.${k}`));
 export const icono = n => `${RUTA}/assets/iconos/${n}.svg`;
 export const foto = n => `${RUTA}/assets/fotos/${n}.webp`;
@@ -111,3 +115,5 @@ export const NATIONS = { us: ["Estados Unidos", "United States"], uk: ["Reino Un
 export const RANKS = { us: ["Private", "Private First Class", "Corporal", "Technician 5th Grade", "Sergeant", "Technician 4th Grade", "Staff Sergeant", "Technician 3rd Grade", "Technical Sergeant", "Master Sergeant", "Second Lieutenant", "First Lieutenant", "Captain", "Major", "Lieutenant Colonel", "Colonel"], uk: ["Private", "Lance Corporal", "Corporal", "Sergeant", "Staff Sergeant", "Platoon Sergeant Major", "Company Sergeant Major", "Regimental Sergeant Major", "Second Lieutenant", "First Lieutenant", "Captain", "Major", "Lieutenant Colonel", "Colonel"], ger: ["Schütze", "Oberschütze", "Gefreiter", "Obergefreiter", "Unteroffizier", "Unterfeldwebel", "Feldwebel", "Oberfeldwebel", "Leutnant", "Oberleutnant", "Hauptmann", "Major"] };
 /** Coste de los avances (página 52). */
 export const XP = { skill: 5, skillOver: 7, spec1: 5, spec2: 7, talent: 7 };
+
+registraDatos({ RANKS });
