@@ -14,7 +14,7 @@
     <img src="{{img}}" alt="" class="{{#if lamina}}ws-lamina{{/if}}">
     <div class="ws-arma-que">
       <h4><button type="button" data-action="abrir">{{name}}</button>{{#if contable}} <span class="ws-cuenta"><button type="button" data-action="cuenta" data-k="qty" data-n="-1" aria-label="{{localize 'WS.Less'}}">−</button><b>{{qty}}</b><button type="button" data-action="cuenta" data-k="qty" data-n="1" aria-label="{{localize 'WS.More'}}">+</button></span>{{/if}}</h4>
-      <p class="ws-cifras"><span>{{localize "WS.Damage"}} <b>{{dmg}}</b></span><span data-tooltip="{{alcances}}">{{localize "WS.Range"}} <b>{{alcance}}</b></span>{{#if blast}}<span>{{localize "WS.Blast"}} <b>{{blast}} m</b></span>{{/if}}{{#if rof}}<span>ROF <b>{{rof}}</b></span>{{/if}}</p>
+      <p class="ws-cifras"><span>{{localize "WS.Damage"}} <b>{{dmg}}</b></span><span data-tooltip="{{alcances}}">{{localize "WS.Range"}} <b>{{alcance}}</b></span>{{#if blast}}<span>{{localize "WS.Blast"}} <b>{{blast}} m</b></span>{{/if}}{{#if rof}}<span>{{localize "warstories.UI.Rof"}} <b>{{rof}}</b></span>{{/if}}</p>
       <p class="ws-calidades">{{#each q}}<span data-tooltip="{{d}}">{{l}}</span>{{/each}}{{#if platform}}<button type="button" class="ws-calidad-boton" data-action="alterna" data-k="braced" aria-pressed="{{#if braced}}true{{else}}false{{/if}}">{{#if braced}}{{localize "WS.Mounted"}}{{else}}{{localize "WS.NotMounted"}}{{/if}}</button>{{/if}}</p>
     </div>
     <div class="ws-municion-caja">

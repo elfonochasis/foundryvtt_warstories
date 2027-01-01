@@ -66,6 +66,24 @@ if (claves.es) {
   busca(vistas, /\{\{\{?\s*localize\s+["']([\w.-]+)["']/g, usa);
 }
 
+/* ---- Texto fijo: todo lo visible pasa por lang/es.json ---- */
+if (!(m.languages ?? []).some(l => l.lang === "en")) avisos.push(`${nombre}: sin idioma «en». Foundry recurre al inglés cuando falta el idioma del usuario y enseñaría las claves: declara «en» apuntando a lang/es.json mientras no haya traducción`);
+const letra = /[A-Za-zÁÉÍÓÚÜáéíóúüÑñ¿¡]{2,}/;
+for (const f of vistas) {
+  const t = lee(f).replace(/\{\{!--[\s\S]*?--\}\}|\{\{![\s\S]*?\}\}|<!--[\s\S]*?-->/g, c => c.replace(/[^\n]/g, " ")).replace(/<(style|script)\b[\s\S]*?<\/\1>/gi, c => c.replace(/[^\n]/g, " ")).replace(/\{\{[\s\S]*?\}\}/g, c => c.replace(/[^\n]/g, "\u0000"));
+  const fijos = [];
+  for (const x of t.matchAll(/>([^<>]+)</g)) if (letra.test(x[1].replace(/&\w+;/g, "")) && !visto(lee(f), x.index)) fijos.push([linea(t, x.index), x[1].replace(/\u0000+/g, "…").trim()]);
+  for (const x of t.matchAll(/\s(?:title|placeholder|aria-label|data-tooltip|alt|label)="([^"]*)"/g)) if (letra.test(x[1].replace(/\u0000/g, "")) && !visto(lee(f), x.index)) fijos.push([linea(t, x.index), x[1].replace(/\u0000+/g, "…")]);
+  if (fijos.length) { fijos.sort((a, b) => a[0] - b[0]); avisos.push(`${f}: ${fijos.length} textos fijos sin {{localize}}, el primero en la línea ${fijos[0][0]}: «${fijos[0][1].slice(0, 50)}»`); }
+}
+for (const f of codigo) {
+  const t = lee(f), fijos = [];
+  const re = /(?:notifications\.(?:info|warn|error)\(\s*|\b(?:label|title|hint|name|content|placeholder|flavor|tooltip)\s*:\s*)(["'`])((?:(?!\1)[^\\\n]|\\.)*)\1/g;
+  const datos = /registraDatos\(/.test(t);   // sus constantes se traducen en i18nInit
+  for (const x of t.matchAll(re)) { if (datos && !/notifications/.test(x[0])) continue; const c = x[2].replace(/\$\{[^}]*\}/g, ""); if (/[áéíóúñ¿¡]/i.test(c) || (/\s/.test(c.trim()) && /\b(el|la|los|las|de|del|un|una|no|se|con|para|por|en|que|y|al|tu|su|sin)\b/i.test(c))) if (!visto(t, x.index)) fijos.push([linea(t, x.index), x[2]]); }
+  if (fijos.length) avisos.push(`${f}: ${fijos.length} textos visibles fijos en el código, el primero en la línea ${fijos[0][0]}: «${fijos[0][1].slice(0, 50)}». Pásalos por game.i18n (t() de module/i18n.mjs)`);
+}
+
 /* ---- Trampas de Foundry ---- */
 const v14 = Number(String(m.compatibility?.verified ?? 0).split(".")[0]) >= 14;
 busca([...codigo, ...vistas], /<[^<>]*\bdata-action=["']tab["'][^<>]*>/g, (f, n, x) => { if (!/data-group/.test(x[0])) errores.push(`${f}:${n}: data-action="tab" sin data-group; Foundry reserva esa acción`); });

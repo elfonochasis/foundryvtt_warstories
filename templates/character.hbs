@@ -20,7 +20,7 @@
     </div>
     <div class="ws-suerte">
       <div class="ws-paquete"><h2>{{localize "WS.LuckyStrikes"}}</h2><div role="group">{{#each cigarros}}<button type="button" class="ws-cigarro {{#if on}}ws-on{{/if}}" data-action="cigarro" data-n="{{n}}" aria-label="{{localize 'WS.LuckyStrike'}} {{n}}" data-tooltip="{{#if on}}{{localize 'WS.SpendLucky'}}{{else}}{{localize 'WS.AddLucky'}}{{/if}}"></button>{{/each}}</div></div>
-      <div class="ws-fubar"><h2>FUBAR</h2><div role="group">{{#each fubar}}<button type="button" data-action="fubar" data-n="{{n}}" class="{{#if on}}ws-on{{/if}}" aria-label="FUBAR {{n}}" aria-pressed="{{#if on}}true{{else}}false{{/if}}"></button>{{/each}}</div></div>
+      <div class="ws-fubar"><h2>{{localize "warstories.UI.Fubar"}}</h2><div role="group">{{#each fubar}}<button type="button" data-action="fubar" data-n="{{n}}" class="{{#if on}}ws-on{{/if}}" aria-label="{{localize "warstories.UI.FubarN" n=n}}" aria-pressed="{{#if on}}true{{else}}false{{/if}}"></button>{{/each}}</div></div>
     </div>
   </header>
   <nav class="ws-indice" aria-label="{{localize 'WS.Sections'}}">{{#each secciones}}<button type="button" data-action="ir" data-k="{{k}}">{{l}}</button>{{/each}}<span class="ws-hueco"></span>{{#if editable}}<button type="button" class="ws-px-boton" data-action="avanzar">{{s.xp.value}} {{localize "WS.XP"}}</button><button type="button" data-action="editar" aria-pressed="{{#if edicion}}true{{else}}false{{/if}}">{{#if edicion}}{{localize "WS.Done"}}{{else}}{{localize "WS.Edit"}}{{/if}}</button>{{/if}}</nav>

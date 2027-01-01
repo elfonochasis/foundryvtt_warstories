@@ -15,9 +15,10 @@ import { buscarLaminas, importarManual, ropa } from "./module/manual.mjs";
 import { lengua } from "./module/packs.mjs";
 import { unaVez } from "./module/uno-a-uno.mjs";
 import { registrarSoporte } from "./module/soporte.mjs";
+import { D } from "./module/i18n.mjs";
 
 const { ID, RUTA, t } = C;
-registrarSoporte({ id: ID, tipo: "system", titulo: "War Stories", repo: "https://github.com/elfonochasis/foundryvtt_warstories" });
+registrarSoporte({ id: ID, tipo: "system", titulo: D("warstories.Datos._.WarStories", "War Stories"), repo: "https://github.com/elfonochasis/foundryvtt_warstories" });
 
 Hooks.once("init", () => {
   game.warstories = { config: C, tables: TABLAS, test, attack, openPost: abrirPuesto, enlist: alistar, macro };
