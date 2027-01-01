@@ -311,5 +311,6 @@
   "download": "https://github.com/elfonochasis/foundryvtt_warstories/releases/latest/download/warstories.zip",
   "license": "LICENSE.txt",
   "bugs": "https://github.com/elfonochasis/foundryvtt_warstories/issues",
-  "readme": "https://github.com/elfonochasis/foundryvtt_warstories#readme"
+  "readme": "https://github.com/elfonochasis/foundryvtt_warstories#readme",
+  "media": [{"type": "cover", "url": "https://raw.githubusercontent.com/elfonochasis/foundryvtt_warstories/main/docs/capturas/personaje.jpg"}, {"type": "screenshot", "url": "https://raw.githubusercontent.com/elfonochasis/foundryvtt_warstories/main/docs/capturas/personaje.jpg"}]
 }
